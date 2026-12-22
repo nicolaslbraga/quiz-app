@@ -1,41 +1,20 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import ArrowBack from '../../../assets/icons/ArrowBack';
 import Clock from '../../../assets/icons/Clock';
+import { formatTime } from '../../../utils/formatTime';
 
 interface HeaderProps {
   title: string;
-  durationInMinutes: number;
+  remainingSeconds: number;
 }
 
-const Header: React.FC<HeaderProps> = ({ title, durationInMinutes }) => {
+const Header: React.FC<HeaderProps> = ({ title, remainingSeconds }) => {
   const navigation = useNavigation();
   const handleGoBack = () => {
     navigation.goBack();
   };
-
-  const initialCountdown = durationInMinutes * 60;
-  const [countdown, setCountdown] = useState<number>(initialCountdown);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCountdown((prevCountdown) => {
-        if (prevCountdown > 0) {
-          return prevCountdown - 1;
-        } else {
-          clearInterval(interval);
-          return prevCountdown;
-        }
-      });
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [durationInMinutes]);
-
-  const hours = Math.floor(countdown / 3600);
-  const minutes = Math.floor((countdown % 3600) / 60);
-  const seconds = countdown % 60;
 
   return (
     <View style={styles.header}>
@@ -48,7 +27,7 @@ const Header: React.FC<HeaderProps> = ({ title, durationInMinutes }) => {
       <View style={styles.clock}>
         <Clock color="#21BDCA" />
         <Text style={styles.time}>
-          {`${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`}
+          {formatTime(remainingSeconds)}
         </Text>
       </View>
     </View>

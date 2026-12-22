@@ -24,8 +24,8 @@
 - 5 quizzes com 10 perguntas cada: Reading, Speaking, Technology, Sport e Music
 - Tela de detalhes com número de perguntas, pontos e duração
 - Cronômetro e barra de progresso durante o quiz
-- Destaque da resposta certa e da errada antes de avançar
-- Pontuação no final
+- Navegação livre entre as perguntas, com troca de resposta até finalizar
+- Resultado no final, com nota, tempo e revisão de cada resposta
 
 ## Tecnologias
 

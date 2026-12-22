@@ -5,6 +5,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import Details from './src/screens/Details/Details';
 import Quiz from './src/screens/Quiz/Quiz';
+import Result from './src/screens/Result/Result';
 import type { RootStackParamList } from './src/navigation/types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -27,6 +28,7 @@ export default function App() {
         <Stack.Screen name='Home' component={Home} options={{ title: 'Home', headerShown: false }} />
         <Stack.Screen name='Details' component={Details} options={{ title: 'Details', headerShown: false }} />
         <Stack.Screen name='Quiz' component={Quiz} options={{ title: 'Quiz', headerShown: false }} />
+        <Stack.Screen name='Result' component={Result} options={{ title: 'Result', headerShown: false }} />
       </Stack.Navigator>
     </NavigationContainer >
   );

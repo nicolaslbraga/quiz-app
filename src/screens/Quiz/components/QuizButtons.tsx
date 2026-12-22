@@ -1,36 +1,29 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface QuizButtonsProps {
-  handlePreviusButton: () => void;
-  handleNextQuestion: () => void;
-  selectedOption: any;
-  isWaiting: boolean;
+  isFirst: boolean;
+  isLast: boolean;
+  onPrevious: () => void;
+  onNext: () => void;
+  onFinish: () => void;
 }
 
-const QuizButtons: React.FC<QuizButtonsProps> = ({
-  handlePreviusButton,
-  handleNextQuestion,
-  selectedOption,
-  isWaiting,
-}) => {
+const QuizButtons: React.FC<QuizButtonsProps> = ({ isFirst, isLast, onPrevious, onNext, onFinish }) => {
+  const insets = useSafeAreaInsets();
+
   return (
-    <View style={styles.bottomButtons}>
-      <TouchableOpacity style={styles.previusButton} onPress={handlePreviusButton}>
-        <Text style={[styles.buttonText, { color: '#21BDCA' }]}>Previous</Text>
+    <View style={[styles.bottomButtons, { paddingBottom: insets.bottom + 16 }]}>
+      <TouchableOpacity
+        style={[styles.previousButton, isFirst && styles.disabledButton]}
+        onPress={onPrevious}
+        disabled={isFirst}
+      >
+        <Text style={[styles.buttonText, styles.previousText, isFirst && styles.disabledText]}>Previous</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity
-        style={[
-          styles.nextButton,
-          {
-            backgroundColor:
-              selectedOption === null || isWaiting ? '#CCCCCC' : '#21BDCA',
-          },
-        ]}
-        onPress={handleNextQuestion}
-        disabled={selectedOption === null || isWaiting}
-      >
-        <Text style={styles.buttonText}>Next</Text>
+      <TouchableOpacity style={styles.nextButton} onPress={isLast ? onFinish : onNext}>
+        <Text style={styles.buttonText}>{isLast ? 'Finish' : 'Next'}</Text>
       </TouchableOpacity>
     </View>
   );
@@ -40,9 +33,7 @@ const styles = StyleSheet.create({
   bottomButtons: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: '12%',
-    marginBottom: '12%',
-
+    paddingTop: 12,
   },
   nextButton: {
     flex: 1,
@@ -50,7 +41,7 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     backgroundColor: '#21BDCA',
   },
-  previusButton: {
+  previousButton: {
     flex: 1,
     marginRight: 8,
     borderRadius: 10,
@@ -59,11 +50,20 @@ const styles = StyleSheet.create({
     borderColor: '#21BDCA',
     borderWidth: 1,
   },
+  disabledButton: {
+    borderColor: '#CCCCCC',
+  },
   buttonText: {
     color: '#fff',
     fontSize: 14,
     fontFamily: 'Montserrat_600SemiBold',
     textAlign: 'center',
+  },
+  previousText: {
+    color: '#21BDCA',
+  },
+  disabledText: {
+    color: '#CCCCCC',
   },
 });
 
