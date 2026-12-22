@@ -28,6 +28,7 @@
 - Resultado no final, com nota, tempo e revisão de cada resposta
 - Progresso salvo no aparelho: dá para sair no meio e continuar depois
 - Histórico de notas e média de acertos
+- Avaliação dos quizzes com estrelas
 - Tema claro, escuro ou automático, com a escolha salva no aparelho
 
 ## Tecnologias

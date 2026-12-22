@@ -13,12 +13,13 @@ interface PopularCardProps {
   title: string;
   icon?: string;
   color?: string;
-  rate?: number;
+  /** The user's own rating. Hidden while the quiz was not rated. */
+  rating?: number;
   countQuestions?: number;
   onPress: () => void;
 }
 
-const PopularCard: React.FC<PopularCardProps> = ({ title, icon, color, rate, countQuestions, onPress }) => {
+const PopularCard: React.FC<PopularCardProps> = ({ title, icon, color, rating, countQuestions, onPress }) => {
   const styles = useThemedStyles(createStyles);
   return (
     <TouchableWithoutFeedback onPress={onPress}>
@@ -36,10 +37,12 @@ const PopularCard: React.FC<PopularCardProps> = ({ title, icon, color, rate, cou
           <Text style={styles.subTitlePopularCard}>{countQuestions} questões</Text>
         </View>
 
-        <View style={styles.alingmentStar}>
-          <Star />
-          <Text style={styles.rate}>{rate}</Text>
-        </View>
+        {rating !== undefined && (
+          <View style={styles.alingmentStar} accessible accessibilityLabel={`Sua avaliação: ${rating} de 5`}>
+            <Star />
+            <Text style={styles.rate}>{rating}</Text>
+          </View>
+        )}
       </View>
     </TouchableWithoutFeedback >
   );

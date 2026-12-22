@@ -25,18 +25,21 @@ interface ProgressData {
   attempts: Record<string, QuizAttempt>;
   /** Finished quizzes, newest first. */
   results: QuizResult[];
+  /** The user's rating (1 to 5) by quiz id. */
+  ratings: Record<string, number>;
 }
 
 interface ProgressContextValue extends ProgressData {
   saveAttempt: (quizId: number, attempt: Omit<QuizAttempt, 'updatedAt'>) => void;
   discardAttempt: (quizId: number) => void;
   finishQuiz: (result: Omit<QuizResult, 'finishedAt'>) => void;
+  rateQuiz: (quizId: number, rating: number) => void;
   clearProgress: () => void;
 }
 
 const STORAGE_KEY = '@quiz-app/progress';
 const MAX_RESULTS = 50;
-const emptyData: ProgressData = { attempts: {}, results: [] };
+const emptyData: ProgressData = { attempts: {}, results: [], ratings: {} };
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
 
@@ -45,12 +48,16 @@ const withoutAttempt = (attempts: ProgressData['attempts'], quizId: number) => {
   return others;
 };
 
-/** Drops attempts that no longer match their quiz, e.g. after questions were added or removed. */
+/** Drops attempts that no longer match their quiz, e.g. after its questions or duration changed. */
 const keepValidAttempts = (attempts: ProgressData['attempts']) =>
   Object.fromEntries(
     Object.entries(attempts).filter(([quizId, attempt]) => {
       const quiz = Quizzes.find(({ id }) => id === Number(quizId));
-      return quiz !== undefined && attempt?.answers?.length === quiz.questions.length;
+      return (
+        quiz !== undefined &&
+        attempt?.answers?.length === quiz.questions.length &&
+        attempt.elapsedSeconds < quiz.durationInMinutes * 60
+      );
     })
   );
 
@@ -58,7 +65,11 @@ async function loadProgress(): Promise<ProgressData> {
   try {
     const saved = await AsyncStorage.getItem(STORAGE_KEY);
     const data = saved ? JSON.parse(saved) : null;
-    return { attempts: keepValidAttempts(data?.attempts ?? {}), results: Array.isArray(data?.results) ? data.results : [] };
+    return {
+      attempts: keepValidAttempts(data?.attempts ?? {}),
+      results: Array.isArray(data?.results) ? data.results : [],
+      ratings: data?.ratings ?? {},
+    };
   } catch (error) {
     console.warn('Could not load the progress', error);
     return emptyData;
@@ -105,9 +116,12 @@ const createActions = (update: (change: (current: ProgressData) => ProgressData)
     update((current) => ({ ...current, attempts: withoutAttempt(current.attempts, quizId) })),
   finishQuiz: (result: Omit<QuizResult, 'finishedAt'>) =>
     update((current) => ({
+      ...current,
       attempts: withoutAttempt(current.attempts, result.quizId),
       results: [{ ...result, finishedAt: Date.now() }, ...current.results].slice(0, MAX_RESULTS),
     })),
+  rateQuiz: (quizId: number, rating: number) =>
+    update((current) => ({ ...current, ratings: { ...current.ratings, [quizId]: rating } })),
   clearProgress: () => update(() => emptyData),
 });
 

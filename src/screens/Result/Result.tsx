@@ -4,6 +4,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
 import Screen from '../../components/Screen';
 import CircularProgress from '../../components/progress/CircularProgress';
+import QuizRating from './components/QuizRating';
 import QuestionReview from './components/QuestionReview';
 import { countCorrect, getScoreMessage, toPercentage } from '../../utils/score';
 import ArrowBack from '../../assets/icons/ArrowBack';
@@ -45,6 +46,8 @@ const Result = ({ route, navigation }: NativeStackScreenProps<RootStackParamList
             <Text style={styles.detail}>{`Tempo: ${formatTime(elapsedSeconds)}`}</Text>
           </View>
         </View>
+
+        <QuizRating quizId={quizId} />
 
         <Text style={styles.sectionTitle}>Revise suas respostas</Text>
         {quiz.questions.map((question, index) => (

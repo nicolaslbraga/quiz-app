@@ -65,7 +65,7 @@ const Settings = () => {
         >
           <View style={styles.rowText}>
             <Text style={[styles.label, hasProgress ? styles.dangerText : styles.disabledText]}>Apagar meu progresso</Text>
-            <Text style={styles.description}>Remove o histórico e os quizzes em andamento</Text>
+            <Text style={styles.description}>Remove histórico, avaliações e quizzes em andamento</Text>
           </View>
         </TouchableOpacity>
 
@@ -81,7 +81,7 @@ const Settings = () => {
       <ConfirmModal
         isVisible={isClearModalVisible}
         title="Apagar seu progresso?"
-        message="O histórico e os quizzes em andamento serão apagados deste aparelho. Não dá para desfazer."
+        message="Histórico, avaliações e quizzes em andamento serão apagados deste aparelho. Não dá para desfazer."
         confirmLabel="Apagar tudo"
         cancelLabel="Cancelar"
         onCancel={() => setClearModalVisible(false)}
