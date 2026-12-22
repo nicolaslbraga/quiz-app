@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import Screen from '../../components/Screen';
+import ConfirmModal from '../../components/ConfirmModal';
+import { useProgress } from '../../progress/ProgressContext';
 import { useTheme, useThemedStyles, type ThemeMode } from '../../theme/ThemeContext';
 import type { Colors } from '../../theme/colors';
 import { fonts } from '../../theme/fonts';
@@ -14,6 +17,14 @@ const themeOptions: { mode: ThemeMode; label: string; description: string }[] = 
 const Settings = () => {
   const { mode, setMode } = useTheme();
   const styles = useThemedStyles(createStyles);
+  const { attempts, results, clearProgress } = useProgress();
+  const [isClearModalVisible, setClearModalVisible] = useState(false);
+  const hasProgress = results.length > 0 || Object.keys(attempts).length > 0;
+
+  const handleClear = () => {
+    clearProgress();
+    setClearModalVisible(false);
+  };
 
   return (
     <Screen>
@@ -45,6 +56,19 @@ const Settings = () => {
           })}
         </View>
 
+        <Text style={styles.sectionTitle}>Dados</Text>
+        <TouchableOpacity
+          style={[styles.card, styles.row]}
+          onPress={() => setClearModalVisible(true)}
+          disabled={!hasProgress}
+          accessibilityRole="button"
+        >
+          <View style={styles.rowText}>
+            <Text style={[styles.label, hasProgress ? styles.dangerText : styles.disabledText]}>Apagar meu progresso</Text>
+            <Text style={styles.description}>Remove o histórico e os quizzes em andamento</Text>
+          </View>
+        </TouchableOpacity>
+
         <Text style={styles.sectionTitle}>Sobre</Text>
         <View style={styles.card}>
           <View style={styles.row}>
@@ -53,6 +77,16 @@ const Settings = () => {
           </View>
         </View>
       </ScrollView>
+
+      <ConfirmModal
+        isVisible={isClearModalVisible}
+        title="Apagar seu progresso?"
+        message="O histórico e os quizzes em andamento serão apagados deste aparelho. Não dá para desfazer."
+        confirmLabel="Apagar tudo"
+        cancelLabel="Cancelar"
+        onCancel={() => setClearModalVisible(false)}
+        onConfirm={handleClear}
+      />
     </Screen>
   );
 };
@@ -94,6 +128,12 @@ const createStyles = (colors: Colors) => StyleSheet.create({
     color: colors.text,
     fontSize: 14,
     fontFamily: fonts.semiBold,
+  },
+  dangerText: {
+    color: colors.wrong,
+  },
+  disabledText: {
+    color: colors.disabled,
   },
   description: {
     color: colors.textMuted,

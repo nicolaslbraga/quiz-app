@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img alt="Tela inicial com quizzes recentes e populares" src="docs/home.jpg" width="250">
+  <img alt="Tela inicial com média de acertos e quizzes recentes" src="docs/home.jpg" width="250">
   &nbsp;
   <img alt="Tela de pergunta com navegação e cronômetro" src="docs/quiz.jpg" width="250">
   &nbsp;
@@ -26,6 +26,8 @@
 - Cronômetro e barra de progresso durante o quiz
 - Navegação livre entre as perguntas, com troca de resposta até finalizar
 - Resultado no final, com nota, tempo e revisão de cada resposta
+- Progresso salvo no aparelho: dá para sair no meio e continuar depois
+- Histórico de notas e média de acertos
 - Tema claro, escuro ou automático, com a escolha salva no aparelho
 
 ## Tecnologias
@@ -61,17 +63,18 @@ Depois, escolha onde abrir:
     ├── assets/      # Ícones e imagens
     ├── components/  # Componentes reutilizáveis
     ├── navigation/  # Abas e tipos das rotas
-    ├── screens/     # Telas: Home, Settings, Details, Quiz e Result
+    ├── progress/    # Progresso e histórico salvos no aparelho
+    ├── screens/     # Telas: Home, History, Settings, Details, Quiz e Result
     ├── theme/       # Cores, fontes e tema claro/escuro
     └── utils/       # Funções auxiliares
 ```
 
 ## Próximos passos
 
-O app ainda não tem backend: as perguntas ficam em um arquivo JSON, e o progresso mostrado na tela inicial é ilustrativo.
+O app ainda não tem backend: as perguntas ficam em um arquivo JSON, e o progresso fica salvo só no aparelho.
 
-- [ ] Salvar as respostas no aparelho
-- [ ] Mostrar o progresso real do usuário
+- [x] Salvar as respostas no aparelho
+- [x] Mostrar o progresso real do usuário
 - [ ] Avaliar e implementar um backend
 - [ ] Criar testes automatizados
 

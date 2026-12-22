@@ -2,8 +2,10 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { TabParamList } from './types';
 import Home from '../screens/Home/Home';
+import History from '../screens/History/History';
 import Settings from '../screens/Settings/Settings';
 import HomeIcon from '../assets/icons/Home';
+import HistoryIcon from '../assets/icons/History';
 import SettingsIcon from '../assets/icons/Settings';
 import { useTheme } from '../theme/ThemeContext';
 import { fonts } from '../theme/fonts';
@@ -33,6 +35,11 @@ const Tabs = () => {
         name="Home"
         component={Home}
         options={{ title: 'Início', tabBarIcon: ({ color }) => <HomeIcon color={color} /> }}
+      />
+      <Tab.Screen
+        name="History"
+        component={History}
+        options={{ title: 'Histórico', tabBarIcon: ({ color }) => <HistoryIcon color={color} /> }}
       />
       <Tab.Screen
         name="Settings"

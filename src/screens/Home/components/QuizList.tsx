@@ -6,16 +6,14 @@ import { useThemedStyles } from '../../../theme/ThemeContext';
 import type { Colors } from '../../../theme/colors';
 import { fonts } from '../../../theme/fonts';
 
-const popularQuizzes = Quizzes.filter((quiz) => quiz.isPopular);
-
-const PopularQuiz = () => {
+const QuizList = () => {
   const styles = useThemedStyles(createStyles);
   const navigation = useNavigation();
 
   return (
-    <View style={styles.popularQuiz}>
-      <Text style={styles.titlePopularQuiz}>Quizzes populares</Text>
-      {popularQuizzes.map((quiz) => (
+    <View style={styles.quizList}>
+      <Text style={styles.titleQuizList}>Todos os quizzes</Text>
+      {Quizzes.map((quiz) => (
         <PopularCard
           key={quiz.id}
           title={quiz.title}
@@ -31,10 +29,10 @@ const PopularQuiz = () => {
 };
 
 const createStyles = (colors: Colors) => StyleSheet.create({
-  popularQuiz: {
+  quizList: {
     paddingVertical: 24,
   },
-  titlePopularQuiz: {
+  titleQuizList: {
     marginBottom: 16,
     color: colors.textMuted,
     fontSize: 14,
@@ -42,4 +40,4 @@ const createStyles = (colors: Colors) => StyleSheet.create({
   },
 });
 
-export default PopularQuiz;
+export default QuizList;

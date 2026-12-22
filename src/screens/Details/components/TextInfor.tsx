@@ -1,5 +1,7 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useProgress } from '../../../progress/ProgressContext';
+import { countAnswered } from '../../../utils/score';
 import { useThemedStyles } from '../../../theme/ThemeContext';
 import type { Colors } from '../../../theme/colors';
 import { fonts } from '../../../theme/fonts';
@@ -13,8 +15,14 @@ const TextInfor: React.FC<TextInforProps> = ({ pointsPerQuestion, quizId }) => {
   const styles = useThemedStyles(createStyles);
   const navigation = useNavigation();
 
-  const handleGetStarted = (quizId: number) => {
-    navigation.navigate('Quiz', { quizId });
+  const { attempts, discardAttempt } = useProgress();
+  const attempt = attempts[quizId];
+
+  const openQuiz = () => navigation.navigate('Quiz', { quizId });
+
+  const handleRestart = () => {
+    discardAttempt(quizId);
+    openQuiz();
   };
 
   return (
@@ -41,10 +49,15 @@ const TextInfor: React.FC<TextInforProps> = ({ pointsPerQuestion, quizId }) => {
       <View style={styles.buttonContainer}>
         <TouchableOpacity
           style={styles.button}
-          onPress={() => handleGetStarted(quizId)}
+          onPress={openQuiz}
         >
-          <Text style={styles.buttonText}>Começar</Text>
+          <Text style={styles.buttonText}>{attempt ? `Continuar (${countAnswered(attempt.answers)} de ${attempt.answers.length})` : 'Começar'}</Text>
         </TouchableOpacity>
+        {attempt && (
+          <TouchableOpacity style={styles.restartButton} onPress={handleRestart}>
+            <Text style={styles.restartText}>Recomeçar do zero</Text>
+          </TouchableOpacity>
+        )}
       </View>
     </View>
   );
@@ -90,6 +103,16 @@ const createStyles = (colors: Colors) => StyleSheet.create({
     borderRadius: 10,
     paddingVertical: 15,
     backgroundColor: colors.primary,
+  },
+  restartButton: {
+    alignItems: 'center',
+    marginTop: 8,
+    paddingVertical: 15,
+  },
+  restartText: {
+    color: colors.primary,
+    fontSize: 14,
+    fontFamily: fonts.semiBold,
   },
   buttonText: {
     color: colors.onPrimary,

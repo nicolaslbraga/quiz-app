@@ -5,8 +5,6 @@
     "icon": "book",
     "color": "#6FD0D7",
     "rate": 4.8,
-    "isRecent": true,
-    "isPopular": false,
     "pointsPerQuestion": 10,
     "durationInMinutes": 80,
     "questions": [
@@ -278,8 +276,6 @@
     "icon": "megaphone",
     "color": "#5372E7",
     "rate": 4.8,
-    "isRecent": true,
-    "isPopular": false,
     "pointsPerQuestion": 10,
     "durationInMinutes": 80,
     "questions": [
@@ -551,8 +547,6 @@
     "icon": "computer",
     "color": "#FFE3BE",
     "rate": 4.8,
-    "isRecent": false,
-    "isPopular": true,
     "pointsPerQuestion": 10,
     "durationInMinutes": 80,
     "questions": [
@@ -824,8 +818,6 @@
     "icon": "soccer",
     "color": "#EAEEFF",
     "rate": 4.8,
-    "isRecent": false,
-    "isPopular": true,
     "pointsPerQuestion": 10,
     "durationInMinutes": 80,
     "questions": [
@@ -1097,8 +1089,6 @@
     "icon": "music",
     "color": "#F6E5E5",
     "rate": 4.8,
-    "isRecent": false,
-    "isPopular": true,
     "pointsPerQuestion": 10,
     "durationInMinutes": 80,
     "questions": [

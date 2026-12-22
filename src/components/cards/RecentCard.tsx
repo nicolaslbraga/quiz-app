@@ -1,6 +1,9 @@
 import { View, Text, StyleSheet, TouchableWithoutFeedback } from 'react-native';
 import Book from '../../assets/icons/Book';
+import Computer from '../../assets/icons/Computer';
 import Megaphone from '../../assets/icons/Megaphone';
+import Music from '../../assets/icons/Music';
+import Soccer from '../../assets/icons/Soccer';
 import ProgressBar from '../progress/ProgressBar';
 import { useTheme, useThemedStyles } from '../../theme/ThemeContext';
 import type { Colors } from '../../theme/colors';
@@ -11,11 +14,10 @@ interface RecentCardProps {
   subTitle: string;
   progress: number;
   icon?: string;
-  color?: string;
   handlePress: () => void;
 }
 
-const RecentCard: React.FC<RecentCardProps> = ({ title, subTitle, icon, color, progress, handlePress }) => {
+const RecentCard: React.FC<RecentCardProps> = ({ title, subTitle, icon, progress, handlePress }) => {
   const { colors } = useTheme();
   const styles = useThemedStyles(createStyles);
   return (
@@ -24,10 +26,13 @@ const RecentCard: React.FC<RecentCardProps> = ({ title, subTitle, icon, color, p
         <View style={styles.recentIcon}>
           {icon === 'book' && <Book fill={colors.iconSurface} />}
           {icon === 'megaphone' && <Megaphone />}
+          {icon === 'computer' && <Computer />}
+          {icon === 'soccer' && <Soccer />}
+          {icon === 'music' && <Music />}
         </View>
         <Text style={styles.titleRecentCard}>{title}</Text>
         <Text style={styles.subTitleRecentCard}>{subTitle}</Text>
-        <ProgressBar progress={progress} color={color} />
+        <ProgressBar progress={progress} />
       </View>
     </TouchableWithoutFeedback>
   );

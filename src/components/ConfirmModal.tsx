@@ -1,35 +1,41 @@
 import { View, Text, TouchableOpacity, Modal, StyleSheet } from 'react-native';
-import { useThemedStyles } from '../../../theme/ThemeContext';
-import type { Colors } from '../../../theme/colors';
-import { fonts } from '../../../theme/fonts';
+import { useThemedStyles } from '../theme/ThemeContext';
+import type { Colors } from '../theme/colors';
+import { fonts } from '../theme/fonts';
 
-interface FinishModalProps {
+interface ConfirmModalProps {
   isVisible: boolean;
-  unansweredCount: number;
+  title: string;
+  message: string;
+  confirmLabel: string;
+  cancelLabel: string;
   onCancel: () => void;
   onConfirm: () => void;
 }
 
-const FinishModal: React.FC<FinishModalProps> = ({ isVisible, unansweredCount, onCancel, onConfirm }) => {
+const ConfirmModal: React.FC<ConfirmModalProps> = ({
+  isVisible,
+  title,
+  message,
+  confirmLabel,
+  cancelLabel,
+  onCancel,
+  onConfirm,
+}) => {
   const styles = useThemedStyles(createStyles);
-  const message = unansweredCount === 0
-    ? 'Você respondeu todas as questões.'
-    : unansweredCount === 1
-      ? 'Falta 1 questão sem resposta. Ela não vai pontuar.'
-      : `Faltam ${unansweredCount} questões sem resposta. Elas não vão pontuar.`;
 
   return (
     <Modal animationType="fade" transparent visible={isVisible} onRequestClose={onCancel}>
       <View style={styles.overlay}>
         <View style={styles.card}>
-          <Text style={styles.title}>Finalizar o quiz?</Text>
+          <Text style={styles.title}>{title}</Text>
           <Text style={styles.message}>{message}</Text>
 
           <TouchableOpacity style={styles.confirmButton} onPress={onConfirm}>
-            <Text style={styles.confirmText}>Ver meu resultado</Text>
+            <Text style={styles.confirmText}>{confirmLabel}</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.cancelButton} onPress={onCancel}>
-            <Text style={styles.cancelText}>Continuar respondendo</Text>
+            <Text style={styles.cancelText}>{cancelLabel}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -88,4 +94,4 @@ const createStyles = (colors: Colors) => StyleSheet.create({
   },
 });
 
-export default FinishModal;
+export default ConfirmModal;

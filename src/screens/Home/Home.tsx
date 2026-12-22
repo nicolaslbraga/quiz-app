@@ -1,18 +1,18 @@
 import { ScrollView } from 'react-native';
 import Screen from '../../components/Screen';
 import Header from './components/Header';
-import GoodResult from './components/GoodResult';
+import ScoreSummary from './components/ScoreSummary';
 import RecentQuiz from './components/RecentQuiz';
-import PopularQuiz from './components/PopularQuiz';
+import QuizList from './components/QuizList';
 
 const Home = () => {
   return (
     <Screen>
       <Header />
       <ScrollView showsVerticalScrollIndicator={false}>
-        <GoodResult />
+        <ScoreSummary />
         <RecentQuiz />
-        <PopularQuiz />
+        <QuizList />
       </ScrollView>
     </Screen>
   );

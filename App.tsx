@@ -8,6 +8,7 @@ import Details from './src/screens/Details/Details';
 import Quiz from './src/screens/Quiz/Quiz';
 import Result from './src/screens/Result/Result';
 import type { RootStackParamList } from './src/navigation/types';
+import { ProgressProvider } from './src/progress/ProgressContext';
 import { ThemeProvider, useTheme } from './src/theme/ThemeContext';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -26,7 +27,9 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <Navigation />
+      <ProgressProvider>
+        <Navigation />
+      </ProgressProvider>
     </ThemeProvider>
   );
 }

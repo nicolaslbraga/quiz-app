@@ -5,6 +5,7 @@ export type QuizAnswers = (number | null)[];
 
 export type TabParamList = {
   Home: undefined;
+  History: undefined;
   Settings: undefined;
 };
 

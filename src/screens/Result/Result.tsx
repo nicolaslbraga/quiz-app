@@ -5,17 +5,13 @@ import type { RootStackParamList } from '../../navigation/types';
 import Screen from '../../components/Screen';
 import CircularProgress from '../../components/progress/CircularProgress';
 import QuestionReview from './components/QuestionReview';
+import { countCorrect, getScoreMessage, toPercentage } from '../../utils/score';
+import ArrowBack from '../../assets/icons/ArrowBack';
 import { formatTime } from '../../utils/formatTime';
 import Quizzes from '../../../data/Quizzes.json';
 import { useThemedStyles } from '../../theme/ThemeContext';
 import type { Colors } from '../../theme/colors';
 import { fonts } from '../../theme/fonts';
-
-const getMessage = (percentage: number) => {
-  if (percentage >= 80) return 'Mandou muito bem!';
-  if (percentage >= 50) return 'Bom resultado!';
-  return 'Continue praticando!';
-};
 
 const Result = ({ route, navigation }: NativeStackScreenProps<RootStackParamList, 'Result'>) => {
   const styles = useThemedStyles(createStyles);
@@ -27,20 +23,23 @@ const Result = ({ route, navigation }: NativeStackScreenProps<RootStackParamList
   }
 
   const total = quiz.questions.length;
-  const correctCount = quiz.questions.filter(({ options }, index) =>
-    options.some((option) => option.isCorrect && option.id === answers[index])
-  ).length;
-  const percentage = Math.round((correctCount / total) * 100);
+  const correctCount = countCorrect(quiz.questions, answers);
+  const percentage = toPercentage(correctCount, total);
 
   return (
     <Screen>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => navigation.goBack()} accessibilityRole="button" accessibilityLabel="Voltar">
+          <ArrowBack />
+        </TouchableOpacity>
         <Text style={styles.quizTitle}>{quiz.title}</Text>
+      </View>
 
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
         <View style={styles.summary}>
           <CircularProgress progress={percentage} />
           <View style={styles.summaryText}>
-            <Text style={styles.message}>{getMessage(percentage)}</Text>
+            <Text style={styles.message}>{getScoreMessage(percentage)}</Text>
             <Text style={styles.detail}>{`${correctCount} de ${total} corretas`}</Text>
             <Text style={styles.detail}>{`${correctCount * quiz.pointsPerQuestion} pontos`}</Text>
             <Text style={styles.detail}>{`Tempo: ${formatTime(elapsedSeconds)}`}</Text>
@@ -59,7 +58,7 @@ const Result = ({ route, navigation }: NativeStackScreenProps<RootStackParamList
         ))}
 
         <View style={styles.buttons}>
-          <TouchableOpacity style={styles.primaryButton} onPress={() => navigation.popTo('Tabs')}>
+          <TouchableOpacity style={styles.primaryButton} onPress={() => navigation.popTo('Tabs', { screen: 'Home' })}>
             <Text style={styles.primaryText}>Voltar ao início</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.secondaryButton} onPress={() => navigation.replace('Quiz', { quizId })}>
@@ -72,8 +71,13 @@ const Result = ({ route, navigation }: NativeStackScreenProps<RootStackParamList
 };
 
 const createStyles = (colors: Colors) => StyleSheet.create({
-  quizTitle: {
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
     marginBottom: 16,
+  },
+  quizTitle: {
     color: colors.text,
     fontSize: 16,
     fontFamily: fonts.semiBold,
