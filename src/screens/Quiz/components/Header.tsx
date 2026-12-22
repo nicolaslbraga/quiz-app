@@ -4,6 +4,9 @@ import { useNavigation } from '@react-navigation/native';
 import ArrowBack from '../../../assets/icons/ArrowBack';
 import Clock from '../../../assets/icons/Clock';
 import { formatTime } from '../../../utils/formatTime';
+import { useTheme, useThemedStyles } from '../../../theme/ThemeContext';
+import type { Colors } from '../../../theme/colors';
+import { fonts } from '../../../theme/fonts';
 
 interface HeaderProps {
   title: string;
@@ -11,6 +14,8 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({ title, remainingSeconds }) => {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const navigation = useNavigation();
   const handleGoBack = () => {
     navigation.goBack();
@@ -19,13 +24,13 @@ const Header: React.FC<HeaderProps> = ({ title, remainingSeconds }) => {
   return (
     <View style={styles.header}>
       <View style={styles.alignment}>
-        <TouchableOpacity onPress={handleGoBack} style={styles.backButton}>
+        <TouchableOpacity onPress={handleGoBack} style={styles.backButton} accessibilityRole="button" accessibilityLabel="Voltar">
           <ArrowBack />
         </TouchableOpacity>
         <Text style={styles.title}>{title}</Text>
       </View>
       <View style={styles.clock}>
-        <Clock color="#21BDCA" />
+        <Clock color={colors.primary} />
         <Text style={styles.time}>
           {formatTime(remainingSeconds)}
         </Text>
@@ -34,7 +39,7 @@ const Header: React.FC<HeaderProps> = ({ title, remainingSeconds }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Colors) => StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -49,9 +54,9 @@ const styles = StyleSheet.create({
     marginRight: 16,
   },
   title: {
-    color: '#333333',
+    color: colors.text,
     fontSize: 16,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
   clock: {
     flexDirection: 'row',
@@ -61,12 +66,12 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     paddingHorizontal: 8,
     borderRadius: 16,
-    backgroundColor: '#E1F1F2',
+    backgroundColor: colors.primarySoft,
   },
   time: {
-    color: '#21BDCA',
+    color: colors.primary,
     fontSize: 12,
-    fontFamily: 'Nunito_400Regular',
+    fontFamily: fonts.regular,
   },
 });
 

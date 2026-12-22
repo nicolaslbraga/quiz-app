@@ -1,33 +1,21 @@
-import { StatusBar } from 'expo-status-bar';
-import { View, StyleSheet } from 'react-native';
+import { ScrollView } from 'react-native';
+import Screen from '../../components/Screen';
 import Header from './components/Header';
 import GoodResult from './components/GoodResult';
 import RecentQuiz from './components/RecentQuiz';
 import PopularQuiz from './components/PopularQuiz';
 
-type HomeScreenProps = {
-}
-
-const Home: React.FC<HomeScreenProps> = () => {
+const Home = () => {
   return (
-    <View style={styles.container}>
+    <Screen>
       <Header />
-      <GoodResult />
-      <RecentQuiz />
-      <PopularQuiz />
-      <StatusBar style="auto" />
-    </View>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <GoodResult />
+        <RecentQuiz />
+        <PopularQuiz />
+      </ScrollView>
+    </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingHorizontal: 24,
-    paddingTop: '10%',
-    paddingBottom: '8%',
-    backgroundColor: '#FFFFFF',
-  },
-});
 
 export default Home;

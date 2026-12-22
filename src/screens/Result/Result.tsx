@@ -1,18 +1,25 @@
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
+import Screen from '../../components/Screen';
 import CircularProgress from '../../components/progress/CircularProgress';
 import QuestionReview from './components/QuestionReview';
 import { formatTime } from '../../utils/formatTime';
 import Quizzes from '../../../data/Quizzes.json';
+import { useThemedStyles } from '../../theme/ThemeContext';
+import type { Colors } from '../../theme/colors';
+import { fonts } from '../../theme/fonts';
 
 const getMessage = (percentage: number) => {
-  if (percentage >= 80) return 'Great job!';
-  if (percentage >= 50) return 'Good result!';
-  return 'Keep practicing!';
+  if (percentage >= 80) return 'Mandou muito bem!';
+  if (percentage >= 50) return 'Bom resultado!';
+  return 'Continue praticando!';
 };
 
 const Result = ({ route, navigation }: NativeStackScreenProps<RootStackParamList, 'Result'>) => {
+  const styles = useThemedStyles(createStyles);
+  const insets = useSafeAreaInsets();
   const { quizId, answers, elapsedSeconds } = route.params;
   const quiz = Quizzes.find(({ id }) => id === quizId);
   if (!quiz) {
@@ -26,21 +33,21 @@ const Result = ({ route, navigation }: NativeStackScreenProps<RootStackParamList
   const percentage = Math.round((correctCount / total) * 100);
 
   return (
-    <View style={styles.container}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+    <Screen>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
         <Text style={styles.quizTitle}>{quiz.title}</Text>
 
         <View style={styles.summary}>
           <CircularProgress progress={percentage} />
           <View style={styles.summaryText}>
             <Text style={styles.message}>{getMessage(percentage)}</Text>
-            <Text style={styles.detail}>{`${correctCount} of ${total} correct`}</Text>
-            <Text style={styles.detail}>{`${correctCount * quiz.pointsPerQuestion} points`}</Text>
-            <Text style={styles.detail}>{`Time: ${formatTime(elapsedSeconds)}`}</Text>
+            <Text style={styles.detail}>{`${correctCount} de ${total} corretas`}</Text>
+            <Text style={styles.detail}>{`${correctCount * quiz.pointsPerQuestion} pontos`}</Text>
+            <Text style={styles.detail}>{`Tempo: ${formatTime(elapsedSeconds)}`}</Text>
           </View>
         </View>
 
-        <Text style={styles.sectionTitle}>Review your answers</Text>
+        <Text style={styles.sectionTitle}>Revise suas respostas</Text>
         {quiz.questions.map((question, index) => (
           <QuestionReview
             key={index}
@@ -52,30 +59,24 @@ const Result = ({ route, navigation }: NativeStackScreenProps<RootStackParamList
         ))}
 
         <View style={styles.buttons}>
-          <TouchableOpacity style={styles.primaryButton} onPress={() => navigation.popTo('Home')}>
-            <Text style={styles.primaryText}>Back to home</Text>
+          <TouchableOpacity style={styles.primaryButton} onPress={() => navigation.popTo('Tabs')}>
+            <Text style={styles.primaryText}>Voltar ao início</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.secondaryButton} onPress={() => navigation.replace('Quiz', { quizId })}>
-            <Text style={styles.secondaryText}>Try again</Text>
+            <Text style={styles.secondaryText}>Tentar de novo</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
-    </View>
+    </Screen>
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingHorizontal: 24,
-    paddingTop: '10%',
-    backgroundColor: '#FFFFFF',
-  },
+const createStyles = (colors: Colors) => StyleSheet.create({
   quizTitle: {
     marginBottom: 16,
-    color: '#333333',
+    color: colors.text,
     fontSize: 16,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
   summary: {
     flexDirection: 'row',
@@ -83,7 +84,7 @@ const styles = StyleSheet.create({
     gap: 24,
     padding: 16,
     borderRadius: 10,
-    backgroundColor: '#E1F1F2',
+    backgroundColor: colors.primarySoft,
   },
   summaryText: {
     flex: 1,
@@ -91,49 +92,48 @@ const styles = StyleSheet.create({
   },
   message: {
     marginBottom: 4,
-    color: '#4E5C66',
+    color: colors.text,
     fontSize: 16,
-    fontFamily: 'Montserrat_700Bold',
+    fontFamily: fonts.bold,
   },
   detail: {
-    color: '#4E5C66',
+    color: colors.text,
     fontSize: 14,
-    fontFamily: 'Nunito_400Regular',
+    fontFamily: fonts.regular,
   },
   sectionTitle: {
     marginTop: 32,
     marginBottom: 16,
-    color: '#999999',
+    color: colors.textMuted,
     fontSize: 14,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
   buttons: {
     gap: 8,
     marginTop: 16,
-    marginBottom: '12%',
   },
   primaryButton: {
     alignItems: 'center',
     paddingVertical: 15,
     borderRadius: 10,
-    backgroundColor: '#21BDCA',
+    backgroundColor: colors.primary,
   },
   primaryText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontSize: 14,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
   secondaryButton: {
     alignItems: 'center',
     paddingVertical: 15,
     borderWidth: 1,
-    borderColor: '#21BDCA',
+    borderColor: colors.primary,
     borderRadius: 10,
   },
   secondaryText: {
-    color: '#21BDCA',
+    color: colors.primary,
     fontSize: 14,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
 });
 

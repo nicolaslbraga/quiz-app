@@ -1,4 +1,7 @@
 import { View, Text, StyleSheet } from 'react-native';
+import { useThemedStyles } from '../../../theme/ThemeContext';
+import type { Colors } from '../../../theme/colors';
+import { fonts } from '../../../theme/fonts';
 
 interface QuestionReviewProps {
   number: number;
@@ -8,64 +11,65 @@ interface QuestionReviewProps {
 }
 
 const QuestionReview: React.FC<QuestionReviewProps> = ({ number, question, options, selectedOption }) => {
+  const styles = useThemedStyles(createStyles);
   const selected = options.find(({ id }) => id === selectedOption);
   const correct = options.find(({ isCorrect }) => isCorrect);
   const isRight = selected?.isCorrect ?? false;
-  const status = isRight ? 'Correct' : selected ? 'Wrong' : 'Not answered';
+  const status = isRight ? 'Certa' : selected ? 'Errada' : 'Sem resposta';
 
   return (
     <View style={[styles.card, isRight ? styles.rightCard : styles.wrongCard]}>
       <Text style={[styles.status, isRight ? styles.rightText : styles.wrongText]}>{status}</Text>
       <Text style={styles.question}>{`${number}. ${question}`}</Text>
 
-      {selected && <Text style={styles.answer}>{`Your answer: ${selected.option}`}</Text>}
+      {selected && <Text style={styles.answer}>{`Sua resposta: ${selected.option}`}</Text>}
       {!isRight && correct && (
-        <Text style={[styles.answer, styles.correctAnswer]}>{`Correct answer: ${correct.option}`}</Text>
+        <Text style={[styles.answer, styles.correctAnswer]}>{`Resposta certa: ${correct.option}`}</Text>
       )}
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Colors) => StyleSheet.create({
   card: {
     marginBottom: 12,
     padding: 16,
     borderLeftWidth: 4,
     borderRadius: 10,
-    backgroundColor: '#FAFAFD',
+    backgroundColor: colors.surfaceMuted,
   },
   rightCard: {
-    borderLeftColor: '#219653',
+    borderLeftColor: colors.correct,
   },
   wrongCard: {
-    borderLeftColor: '#FF6967',
+    borderLeftColor: colors.wrong,
   },
   status: {
     marginBottom: 4,
     fontSize: 12,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
   rightText: {
-    color: '#1B7A43',
+    color: colors.correct,
   },
   wrongText: {
-    color: '#C93735',
+    color: colors.wrong,
   },
   question: {
     marginBottom: 8,
-    color: '#333333',
+    color: colors.text,
     fontSize: 14,
     lineHeight: 20,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
   answer: {
-    color: '#666666',
+    color: colors.textSecondary,
     fontSize: 14,
     lineHeight: 20,
-    fontFamily: 'Nunito_400Regular',
+    fontFamily: fonts.regular,
   },
   correctAnswer: {
-    color: '#1B7A43',
+    color: colors.correct,
   },
 });
 

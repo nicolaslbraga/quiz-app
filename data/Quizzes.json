@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "title": "Reading",
+    "title": "Literatura",
     "icon": "book",
     "color": "#6FD0D7",
     "rate": 4.8,
@@ -11,7 +11,7 @@
     "durationInMinutes": 80,
     "questions": [
       {
-        "question": "Who wrote 'To Kill a Mockingbird'?",
+        "question": "Quem escreveu “O Sol é para Todos”?",
         "imageUrl": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVhZGluZ3xlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -37,33 +37,33 @@
         ]
       },
       {
-        "question": "In which book does the character Bilbo Baggins appear?",
+        "question": "Em qual livro Bilbo Bolseiro é o protagonista?",
         "imageUrl": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVhZGluZ3xlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
             "id": 1,
-            "option": "The Lord of the Rings",
+            "option": "O Senhor dos Anéis",
             "isCorrect": false
           },
           {
             "id": 2,
-            "option": "The Hobbit",
+            "option": "O Hobbit",
             "isCorrect": true
           },
           {
             "id": 3,
-            "option": "The Chronicles of Narnia",
+            "option": "As Crônicas de Nárnia",
             "isCorrect": false
           },
           {
             "id": 4,
-            "option": "Alice in Wonderland",
+            "option": "Alice no País das Maravilhas",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "Who is the author of '1984'?",
+        "question": "Quem é o autor de “1984”?",
         "imageUrl": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVhZGluZ3xlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -89,33 +89,33 @@
         ]
       },
       {
-        "question": "Which classic novel features the character Atticus Finch?",
+        "question": "Em qual clássico aparece o personagem Atticus Finch?",
         "imageUrl": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVhZGluZ3xlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
             "id": 1,
-            "option": "Pride and Prejudice",
+            "option": "Orgulho e Preconceito",
             "isCorrect": false
           },
           {
             "id": 2,
-            "option": "To Kill a Mockingbird",
+            "option": "O Sol é para Todos",
             "isCorrect": true
           },
           {
             "id": 3,
-            "option": "The Catcher in the Rye",
+            "option": "O Apanhador no Campo de Centeio",
             "isCorrect": false
           },
           {
             "id": 4,
-            "option": "Great Expectations",
+            "option": "Grandes Esperanças",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "Who wrote 'The Great Gatsby'?",
+        "question": "Quem escreveu “O Grande Gatsby”?",
         "imageUrl": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVhZGluZ3xlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -125,7 +125,7 @@
           },
           {
             "id": 2,
-            "option": "Earnest Hemingway",
+            "option": "Ernest Hemingway",
             "isCorrect": false
           },
           {
@@ -141,33 +141,33 @@
         ]
       },
       {
-        "question": "In which book does the character Holden Caulfield appear?",
+        "question": "Em qual livro aparece o personagem Holden Caulfield?",
         "imageUrl": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVhZGluZ3xlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
             "id": 1,
-            "option": "The Great Gatsby",
+            "option": "O Grande Gatsby",
             "isCorrect": false
           },
           {
             "id": 2,
-            "option": "To Kill a Mockingbird",
+            "option": "O Sol é para Todos",
             "isCorrect": false
           },
           {
             "id": 3,
-            "option": "Catcher in the Rye",
+            "option": "O Apanhador no Campo de Centeio",
             "isCorrect": true
           },
           {
             "id": 4,
-            "option": "Brave New World",
+            "option": "Admirável Mundo Novo",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "Who is the author of 'Pride and Prejudice'?",
+        "question": "Quem é a autora de “Orgulho e Preconceito”?",
         "imageUrl": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVhZGluZ3xlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -187,23 +187,23 @@
           },
           {
             "id": 4,
-            "option": "Leo Tolstoy",
+            "option": "Virginia Woolf",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "Which dystopian novel features the society of Airstrip One?",
+        "question": "Qual romance distópico se passa em Airstrip One, a antiga Inglaterra?",
         "imageUrl": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVhZGluZ3xlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
             "id": 1,
-            "option": "Brave New World",
+            "option": "Admirável Mundo Novo",
             "isCorrect": false
           },
           {
             "id": 2,
-            "option": "The Hunger Games",
+            "option": "Jogos Vorazes",
             "isCorrect": false
           },
           {
@@ -219,7 +219,7 @@
         ]
       },
       {
-        "question": "Who is the author of 'The Catcher in the Rye'?",
+        "question": "Quem é o autor de “O Apanhador no Campo de Centeio”?",
         "imageUrl": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVhZGluZ3xlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -245,7 +245,7 @@
         ]
       },
       {
-        "question": "In 'Alice's Adventures in Wonderland,' who is the author?",
+        "question": "Quem escreveu “Alice no País das Maravilhas”?",
         "imageUrl": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVhZGluZ3xlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -274,7 +274,7 @@
   },
   {
     "id": 2,
-    "title": "Speaking",
+    "title": "Idiomas",
     "icon": "megaphone",
     "color": "#5372E7",
     "rate": 4.8,
@@ -284,7 +284,7 @@
     "durationInMinutes": 80,
     "questions": [
       {
-        "question": "How many official languages are there in the United Nations?",
+        "question": "Quantos idiomas oficiais a ONU tem?",
         "imageUrl": "https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNwZWFraW5nfGVufDB8fDB8fHww",
         "options": [
           {
@@ -294,7 +294,7 @@
           },
           {
             "id": 2,
-            "option": "6",
+            "option": "7",
             "isCorrect": false
           },
           {
@@ -310,22 +310,22 @@
         ]
       },
       {
-        "question": "Which language is the most widely spoken in the world?",
+        "question": "Qual idioma tem mais falantes nativos no mundo?",
         "imageUrl": "https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNwZWFraW5nfGVufDB8fDB8fHww",
         "options": [
           {
             "id": 1,
-            "option": "Spanish",
+            "option": "Espanhol",
             "isCorrect": false
           },
           {
             "id": 2,
-            "option": "Mandarin Chinese",
+            "option": "Chinês mandarim",
             "isCorrect": true
           },
           {
             "id": 3,
-            "option": "English",
+            "option": "Inglês",
             "isCorrect": false
           },
           {
@@ -336,137 +336,137 @@
         ]
       },
       {
-        "question": "What is the official language of Brazil?",
+        "question": "Qual é o idioma oficial do Brasil?",
         "imageUrl": "https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNwZWFraW5nfGVufDB8fDB8fHww",
         "options": [
           {
             "id": 1,
-            "option": "Portuguese",
+            "option": "Português",
             "isCorrect": true
           },
           {
             "id": 2,
-            "option": "Spanish",
+            "option": "Espanhol",
             "isCorrect": false
           },
           {
             "id": 3,
-            "option": "English",
+            "option": "Inglês",
             "isCorrect": false
           },
           {
             "id": 4,
-            "option": "French",
+            "option": "Francês",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "In which country is Swahili an official language?",
+        "question": "Em qual destes países o suaíli é idioma oficial?",
         "imageUrl": "https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNwZWFraW5nfGVufDB8fDB8fHww",
         "options": [
           {
             "id": 1,
-            "option": "Kenya",
+            "option": "Quênia",
             "isCorrect": true
           },
           {
             "id": 2,
-            "option": "India",
+            "option": "Índia",
             "isCorrect": false
           },
           {
             "id": 3,
-            "option": "Brazil",
+            "option": "Brasil",
             "isCorrect": false
           },
           {
             "id": 4,
-            "option": "Canada",
+            "option": "Canadá",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "What is the official language of Iran?",
+        "question": "Qual é o idioma oficial do Irã?",
         "imageUrl": "https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNwZWFraW5nfGVufDB8fDB8fHww",
         "options": [
           {
             "id": 1,
-            "option": "Persian (Farsi)",
+            "option": "Persa (farsi)",
             "isCorrect": true
           },
           {
             "id": 2,
-            "option": "Arabic",
+            "option": "Árabe",
             "isCorrect": false
           },
           {
             "id": 3,
-            "option": "Turkish",
+            "option": "Turco",
             "isCorrect": false
           },
           {
             "id": 4,
-            "option": "Kurdish",
+            "option": "Curdo",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "Which language family does French belong to?",
+        "question": "A qual família de línguas o francês pertence?",
         "imageUrl": "https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNwZWFraW5nfGVufDB8fDB8fHww",
         "options": [
           {
             "id": 1,
-            "option": "Germanic",
+            "option": "Germânica",
             "isCorrect": false
           },
           {
             "id": 2,
-            "option": "Slavic",
+            "option": "Eslava",
             "isCorrect": false
           },
           {
             "id": 3,
-            "option": "Romance",
+            "option": "Românica",
             "isCorrect": true
           },
           {
             "id": 4,
-            "option": "Nordic",
+            "option": "Nórdica",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "What is the official language of Nigeria?",
+        "question": "Qual é o idioma oficial da Nigéria?",
         "imageUrl": "https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNwZWFraW5nfGVufDB8fDB8fHww",
         "options": [
           {
             "id": 1,
-            "option": "Swahili",
+            "option": "Suaíli",
             "isCorrect": false
           },
           {
             "id": 2,
-            "option": "Yoruba",
+            "option": "Iorubá",
             "isCorrect": false
           },
           {
             "id": 3,
-            "option": "Hausa",
+            "option": "Hauçá",
             "isCorrect": false
           },
           {
             "id": 4,
-            "option": "English",
+            "option": "Inglês",
             "isCorrect": true
           }
         ]
       },
       {
-        "question": "How many tones are there in the Mandarin Chinese language?",
+        "question": "Quantos tons principais tem o chinês mandarim?",
         "imageUrl": "https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNwZWFraW5nfGVufDB8fDB8fHww",
         "options": [
           {
@@ -476,7 +476,7 @@
           },
           {
             "id": 2,
-            "option": "4",
+            "option": "5",
             "isCorrect": false
           },
           {
@@ -492,43 +492,43 @@
         ]
       },
       {
-        "question": "What is the official language of Japan?",
+        "question": "Qual é o idioma falado oficialmente no Japão?",
         "imageUrl": "https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNwZWFraW5nfGVufDB8fDB8fHww",
         "options": [
           {
             "id": 1,
-            "option": "Korean",
+            "option": "Coreano",
             "isCorrect": false
           },
           {
             "id": 2,
-            "option": "Mandarin Chinese",
+            "option": "Chinês mandarim",
             "isCorrect": false
           },
           {
             "id": 3,
-            "option": "Japanese",
+            "option": "Japonês",
             "isCorrect": true
           },
           {
             "id": 4,
-            "option": "Thai",
+            "option": "Tailandês",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "Which African country has Portuguese as its official language?",
+        "question": "Qual destes países africanos tem o português como idioma oficial?",
         "imageUrl": "https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNwZWFraW5nfGVufDB8fDB8fHww",
         "options": [
           {
             "id": 1,
-            "option": "Nigeria",
+            "option": "Nigéria",
             "isCorrect": false
           },
           {
             "id": 2,
-            "option": "South Africa",
+            "option": "África do Sul",
             "isCorrect": false
           },
           {
@@ -538,7 +538,7 @@
           },
           {
             "id": 4,
-            "option": "Egypt",
+            "option": "Egito",
             "isCorrect": false
           }
         ]
@@ -547,7 +547,7 @@
   },
   {
     "id": 3,
-    "title": "Technology",
+    "title": "Tecnologia",
     "icon": "computer",
     "color": "#FFE3BE",
     "rate": 4.8,
@@ -557,7 +557,7 @@
     "durationInMinutes": 80,
     "questions": [
       {
-        "question": "What is the programming language known for its simplicity and readability?",
+        "question": "Qual linguagem de programação é conhecida pela simplicidade e legibilidade?",
         "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGVjaG5vbG9neXxlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -583,7 +583,7 @@
         ]
       },
       {
-        "question": "Which company developed the Windows operating system?",
+        "question": "Qual empresa desenvolveu o sistema operacional Windows?",
         "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGVjaG5vbG9neXxlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -609,7 +609,7 @@
         ]
       },
       {
-        "question": "What does the acronym HTML stand for in web development?",
+        "question": "O que significa a sigla HTML?",
         "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGVjaG5vbG9neXxlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -619,7 +619,7 @@
           },
           {
             "id": 2,
-            "option": "Hyper Text Markup Language",
+            "option": "HyperText Markup Language",
             "isCorrect": true
           },
           {
@@ -635,33 +635,33 @@
         ]
       },
       {
-        "question": "What is the main purpose of the JavaScript programming language?",
+        "question": "Qual é o uso mais tradicional da linguagem JavaScript?",
         "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGVjaG5vbG9neXxlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
             "id": 1,
-            "option": "Database Management",
+            "option": "Gerenciar bancos de dados",
             "isCorrect": false
           },
           {
             "id": 2,
-            "option": "Server-Side Scripting",
+            "option": "Criar sistemas operacionais",
             "isCorrect": false
           },
           {
             "id": 3,
-            "option": "Client-Side Scripting",
+            "option": "Dar interatividade a páginas no navegador",
             "isCorrect": true
           },
           {
             "id": 4,
-            "option": "Artificial Intelligence",
+            "option": "Editar imagens",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "What technology is used for wireless communication between devices in close proximity?",
+        "question": "Qual tecnologia sem fio costuma ligar fones de ouvido ao celular?",
         "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGVjaG5vbG9neXxlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -687,7 +687,7 @@
         ]
       },
       {
-        "question": "Which programming language is widely used for data analysis and machine learning?",
+        "question": "Qual linguagem é muito usada em análise de dados e aprendizado de máquina?",
         "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGVjaG5vbG9neXxlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -713,7 +713,7 @@
         ]
       },
       {
-        "question": "What is the term for a program designed to harm or exploit computer systems?",
+        "question": "Qual é o termo geral para programas criados para prejudicar ou explorar computadores?",
         "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGVjaG5vbG9neXxlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -723,7 +723,7 @@
           },
           {
             "id": 2,
-            "option": "Virus",
+            "option": "Vírus",
             "isCorrect": false
           },
           {
@@ -739,7 +739,7 @@
         ]
       },
       {
-        "question": "Which social media platform is known for its character limit in posts?",
+        "question": "Qual rede social ficou conhecida pelo limite de caracteres nas postagens?",
         "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGVjaG5vbG9neXxlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -754,7 +754,7 @@
           },
           {
             "id": 3,
-            "option": "Twitter",
+            "option": "Twitter (atual X)",
             "isCorrect": true
           },
           {
@@ -765,12 +765,12 @@
         ]
       },
       {
-        "question": "What technology is used for creating decentralized and secure digital transactions?",
+        "question": "Qual tecnologia permite registrar transações digitais de forma descentralizada?",
         "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGVjaG5vbG9neXxlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
             "id": 1,
-            "option": "Cloud Computing",
+            "option": "Computação em nuvem",
             "isCorrect": false
           },
           {
@@ -780,18 +780,18 @@
           },
           {
             "id": 3,
-            "option": "Artificial Intelligence",
+            "option": "Inteligência artificial",
             "isCorrect": false
           },
           {
             "id": 4,
-            "option": "Virtual Reality",
+            "option": "Realidade virtual",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "Which tech company is known for its search engine and online advertising services?",
+        "question": "Qual empresa é conhecida pelo buscador e pelos anúncios on-line?",
         "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGVjaG5vbG9neXxlbnwwfHwwfHx8MA%3D%3D",
         "options": [
           {
@@ -820,7 +820,7 @@
   },
   {
     "id": 4,
-    "title": "Sport",
+    "title": "Esportes",
     "icon": "soccer",
     "color": "#EAEEFF",
     "rate": 4.8,
@@ -830,33 +830,33 @@
     "durationInMinutes": 80,
     "questions": [
       {
-        "question": "Which country won the FIFA World Cup in 2018?",
+        "question": "Qual país venceu a Copa do Mundo de 2018?",
         "imageUrl": "https://images.unsplash.com/photo-1551958219-acbc608c6377?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c29jY2VyfGVufDB8fDB8fHww",
         "options": [
           {
             "id": 1,
-            "option": "Germany",
+            "option": "Alemanha",
             "isCorrect": false
           },
           {
             "id": 2,
-            "option": "Brazil",
+            "option": "Brasil",
             "isCorrect": false
           },
           {
             "id": 3,
-            "option": "France",
+            "option": "França",
             "isCorrect": true
           },
           {
             "id": 4,
-            "option": "Spain",
+            "option": "Espanha",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "Who is the all-time top scorer in the UEFA Champions League?",
+        "question": "Quem é o maior artilheiro da história da Liga dos Campeões da UEFA?",
         "imageUrl": "https://images.unsplash.com/photo-1551958219-acbc608c6377?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c29jY2VyfGVufDB8fDB8fHww",
         "options": [
           {
@@ -882,12 +882,12 @@
         ]
       },
       {
-        "question": "In which city is the Camp Nou stadium located?",
+        "question": "Em qual cidade fica o estádio Camp Nou?",
         "imageUrl": "https://images.unsplash.com/photo-1551958219-acbc608c6377?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c29jY2VyfGVufDB8fDB8fHww",
         "options": [
           {
             "id": 1,
-            "option": "Madrid",
+            "option": "Madri",
             "isCorrect": false
           },
           {
@@ -897,7 +897,7 @@
           },
           {
             "id": 3,
-            "option": "Milan",
+            "option": "Milão",
             "isCorrect": false
           },
           {
@@ -908,7 +908,7 @@
         ]
       },
       {
-        "question": "Who won the Golden Ball (Ballon d'Or) in 2021?",
+        "question": "Quem ganhou a Bola de Ouro em 2021?",
         "imageUrl": "https://images.unsplash.com/photo-1551958219-acbc608c6377?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c29jY2VyfGVufDB8fDB8fHww",
         "options": [
           {
@@ -934,33 +934,33 @@
         ]
       },
       {
-        "question": "Which country hosted the FIFA World Cup in 2014?",
+        "question": "Qual país sediou a Copa do Mundo de 2014?",
         "imageUrl": "https://images.unsplash.com/photo-1551958219-acbc608c6377?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c29jY2VyfGVufDB8fDB8fHww",
         "options": [
           {
             "id": 1,
-            "option": "Germany",
+            "option": "Alemanha",
             "isCorrect": false
           },
           {
             "id": 2,
-            "option": "Brazil",
+            "option": "Brasil",
             "isCorrect": true
           },
           {
             "id": 3,
-            "option": "Spain",
+            "option": "Espanha",
             "isCorrect": false
           },
           {
             "id": 4,
-            "option": "Italy",
+            "option": "Itália",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "Who is known as the 'Pharaoh' and is a top Egyptian footballer?",
+        "question": "Qual jogador egípcio é conhecido como “Faraó”?",
         "imageUrl": "https://images.unsplash.com/photo-1551958219-acbc608c6377?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c29jY2VyfGVufDB8fDB8fHww",
         "options": [
           {
@@ -986,7 +986,7 @@
         ]
       },
       {
-        "question": "Which team has won the most UEFA Champions League titles?",
+        "question": "Qual time tem mais títulos da Liga dos Campeões da UEFA?",
         "imageUrl": "https://images.unsplash.com/photo-1551958219-acbc608c6377?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c29jY2VyfGVufDB8fDB8fHww",
         "options": [
           {
@@ -1001,7 +1001,7 @@
           },
           {
             "id": 3,
-            "option": "Bayern Munich",
+            "option": "Bayern de Munique",
             "isCorrect": false
           },
           {
@@ -1012,7 +1012,7 @@
         ]
       },
       {
-        "question": "Who is the manager of Liverpool FC as of 2022?",
+        "question": "Quem era o técnico do Liverpool em 2022?",
         "imageUrl": "https://images.unsplash.com/photo-1551958219-acbc608c6377?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c29jY2VyfGVufDB8fDB8fHww",
         "options": [
           {
@@ -1022,12 +1022,12 @@
           },
           {
             "id": 2,
-            "option": "Jurgen Klopp",
+            "option": "Jürgen Klopp",
             "isCorrect": true
           },
           {
             "id": 3,
-            "option": "Zinedine Zidane",
+            "option": "Zinédine Zidane",
             "isCorrect": false
           },
           {
@@ -1038,7 +1038,7 @@
         ]
       },
       {
-        "question": "In which year did England win the FIFA World Cup?",
+        "question": "Em que ano a Inglaterra venceu a Copa do Mundo masculina?",
         "imageUrl": "https://images.unsplash.com/photo-1551958219-acbc608c6377?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c29jY2VyfGVufDB8fDB8fHww",
         "options": [
           {
@@ -1064,7 +1064,7 @@
         ]
       },
       {
-        "question": "Which footballer is often referred to as 'CR7'?",
+        "question": "Qual jogador é conhecido como “CR7”?",
         "imageUrl": "https://images.unsplash.com/photo-1551958219-acbc608c6377?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c29jY2VyfGVufDB8fDB8fHww",
         "options": [
           {
@@ -1093,7 +1093,7 @@
   },
   {
     "id": 5,
-    "title": "Music",
+    "title": "Música",
     "icon": "music",
     "color": "#F6E5E5",
     "rate": 4.8,
@@ -1103,7 +1103,7 @@
     "durationInMinutes": 80,
     "questions": [
       {
-        "question": "Who is known as the 'King of Pop'?",
+        "question": "Quem é conhecido como o “Rei do Pop”?",
         "imageUrl": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bXVzaWN8ZW58MHx8MHx8fDA%3D",
         "options": [
           {
@@ -1129,7 +1129,7 @@
         ]
       },
       {
-        "question": "Which band released the album 'Abbey Road'?",
+        "question": "Qual banda lançou o álbum “Abbey Road”?",
         "imageUrl": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bXVzaWN8ZW58MHx8MHx8fDA%3D",
         "options": [
           {
@@ -1155,7 +1155,7 @@
         ]
       },
       {
-        "question": "Who is the lead singer of the band 'Queen'?",
+        "question": "Quem foi o vocalista original da banda Queen?",
         "imageUrl": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bXVzaWN8ZW58MHx8MHx8fDA%3D",
         "options": [
           {
@@ -1181,7 +1181,7 @@
         ]
       },
       {
-        "question": "Which female artist is known as the 'Queen of Pop'?",
+        "question": "Qual cantora é conhecida como a “Rainha do Pop”?",
         "imageUrl": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bXVzaWN8ZW58MHx8MHx8fDA%3D",
         "options": [
           {
@@ -1207,7 +1207,7 @@
         ]
       },
       {
-        "question": "Which rock band performed the song 'Stairway to Heaven'?",
+        "question": "Qual banda de rock gravou “Stairway to Heaven”?",
         "imageUrl": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bXVzaWN8ZW58MHx8MHx8fDA%3D",
         "options": [
           {
@@ -1227,13 +1227,13 @@
           },
           {
             "id": 4,
-            "option": "The Eagles",
+            "option": "Eagles",
             "isCorrect": false
           }
         ]
       },
       {
-        "question": "Which rapper is known for the albums 'The Slim Shady LP' and 'The Marshall Mathers LP'?",
+        "question": "Qual rapper lançou “The Slim Shady LP” e “The Marshall Mathers LP”?",
         "imageUrl": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bXVzaWN8ZW58MHx8MHx8fDA%3D",
         "options": [
           {
@@ -1259,7 +1259,7 @@
         ]
       },
       {
-        "question": "Who is the 'Rocket Man' in the music industry?",
+        "question": "Qual cantor é conhecido pela música “Rocket Man”?",
         "imageUrl": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bXVzaWN8ZW58MHx8MHx8fDA%3D",
         "options": [
           {
@@ -1285,7 +1285,7 @@
         ]
       },
       {
-        "question": "Which pop sensation is known for the hit songs 'Bad Romance' and 'Poker Face'?",
+        "question": "Qual cantora fez sucesso com “Bad Romance” e “Poker Face”?",
         "imageUrl": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bXVzaWN8ZW58MHx8MHx8fDA%3D",
         "options": [
           {
@@ -1311,7 +1311,7 @@
         ]
       },
       {
-        "question": "Which legendary guitarist is known for his work with the band 'Queen'?",
+        "question": "Quem é o guitarrista da banda Queen?",
         "imageUrl": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bXVzaWN8ZW58MHx8MHx8fDA%3D",
         "options": [
           {
@@ -1337,7 +1337,7 @@
         ]
       },
       {
-        "question": "Which country is the origin of the musical genre 'Samba'?",
+        "question": "Em qual país surgiu o samba?",
         "imageUrl": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bXVzaWN8ZW58MHx8MHx8fDA%3D",
         "options": [
           {
@@ -1347,7 +1347,7 @@
           },
           {
             "id": 2,
-            "option": "Brazil",
+            "option": "Brasil",
             "isCorrect": true
           },
           {
@@ -1357,7 +1357,7 @@
           },
           {
             "id": 4,
-            "option": "Mexico",
+            "option": "México",
             "isCorrect": false
           }
         ]

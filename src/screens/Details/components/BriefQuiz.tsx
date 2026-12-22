@@ -1,6 +1,9 @@
 import { View, Text, StyleSheet } from 'react-native';
 import Sheet from '../../../assets/icons/Sheet';
 import Clock from '../../../assets/icons/Clock';
+import { useThemedStyles } from '../../../theme/ThemeContext';
+import type { Colors } from '../../../theme/colors';
+import { fonts } from '../../../theme/fonts';
 
 interface BriefQuizProps {
   pointsPerQuestion: number;
@@ -9,6 +12,7 @@ interface BriefQuizProps {
 }
 
 const BriefQuiz: React.FC<BriefQuizProps> = ({ pointsPerQuestion, durationInMinutes, countQuestions }) => {
+  const styles = useThemedStyles(createStyles);
 
   const formatDuration = (minutes: number) => {
     const hours = Math.floor(minutes / 60);
@@ -17,23 +21,23 @@ const BriefQuiz: React.FC<BriefQuizProps> = ({ pointsPerQuestion, durationInMinu
     if (hours === 0) {
       return `${remainingMinutes} min`;
     } else if (remainingMinutes === 0) {
-      return `${hours} hour${hours > 1 ? 's' : ''}`;
+      return `${hours} h`;
     } else {
-      return `${hours} hour${hours > 1 ? 's' : ''} ${remainingMinutes} min`;
+      return `${hours} h ${remainingMinutes} min`;
     }
   };
 
   return (
     <View style={styles.briefQuiz}>
-      <Text style={styles.titleBriefQuiz}>Brief explanation about this quiz</Text>
+      <Text style={styles.titleBriefQuiz}>Sobre este quiz</Text>
       <View style={styles.briefCard}>
         <View style={styles.iconBrief}>
           <Sheet />
         </View>
 
         <View style={styles.text}>
-          <Text style={styles.titleBrief}>{countQuestions} Question</Text>
-          <Text style={styles.subTitleBrief}>{pointsPerQuestion} point for a correct answer</Text>
+          <Text style={styles.titleBrief}>{countQuestions} questões</Text>
+          <Text style={styles.subTitleBrief}>{pointsPerQuestion} pontos por resposta certa</Text>
         </View>
       </View>
 
@@ -44,22 +48,22 @@ const BriefQuiz: React.FC<BriefQuizProps> = ({ pointsPerQuestion, durationInMinu
 
         <View style={styles.text}>
           <Text style={styles.titleBrief}>{formatDuration(durationInMinutes)}</Text>
-          <Text style={styles.subTitleBrief}>Total duration of the quiz</Text>
+          <Text style={styles.subTitleBrief}>Duração total do quiz</Text>
         </View>
       </View>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Colors) => StyleSheet.create({
   briefQuiz: {
     marginTop: '8%',
   },
   titleBriefQuiz: {
-    color: '#333333',
+    color: colors.text,
     fontSize: 16,
     lineHeight: 17.07,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
   briefCard: {
     flexDirection: 'row',
@@ -69,12 +73,12 @@ const styles = StyleSheet.create({
     marginBottom: '4%',
     borderRadius: 10,
     elevation: 4,
-    shadowColor: '#00000029',
+    shadowColor: colors.shadow,
     shadowOffset: {
       width: 0,
       height: 2,
     },
-    backgroundColor: '#FFFF',
+    backgroundColor: colors.surface,
   },
   iconBrief: {
     justifyContent: 'center',
@@ -82,7 +86,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 50,
-    backgroundColor: '#fff6ea',
+    backgroundColor: colors.accentSoft,
   },
   text: {
     flex: 1,
@@ -90,16 +94,16 @@ const styles = StyleSheet.create({
   },
   titleBrief: {
     marginBottom: 8,
-    color: '#333333',
+    color: colors.text,
     fontSize: 14,
     lineHeight: 17.07,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
   subTitleBrief: {
-    color: '#999999',
+    color: colors.textMuted,
     lineHeight: 16.37,
     fontSize: 12,
-    fontFamily: 'Nunito_400Regular',
+    fontFamily: fonts.regular,
   }
 });
 

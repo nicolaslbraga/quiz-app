@@ -14,18 +14,19 @@
 <p align="center">
   <img alt="Tela inicial com quizzes recentes e populares" src="docs/home.jpg" width="250">
   &nbsp;
-  <img alt="Tela de detalhes do quiz" src="docs/detalhes.jpg" width="250">
+  <img alt="Tela de pergunta com navegação e cronômetro" src="docs/quiz.jpg" width="250">
   &nbsp;
-  <img alt="Tela de pergunta com cronômetro" src="docs/quiz.jpg" width="250">
+  <img alt="Tela de resultado no tema escuro" src="docs/resultado.jpg" width="250">
 </p>
 
 ## Funcionalidades
 
-- 5 quizzes com 10 perguntas cada: Reading, Speaking, Technology, Sport e Music
+- 5 quizzes com 10 perguntas cada: Literatura, Idiomas, Tecnologia, Esportes e Música
 - Tela de detalhes com número de perguntas, pontos e duração
 - Cronômetro e barra de progresso durante o quiz
 - Navegação livre entre as perguntas, com troca de resposta até finalizar
 - Resultado no final, com nota, tempo e revisão de cada resposta
+- Tema claro, escuro ou automático, com a escolha salva no aparelho
 
 ## Tecnologias
 
@@ -59,8 +60,10 @@ Depois, escolha onde abrir:
 └── src/
     ├── assets/      # Ícones e imagens
     ├── components/  # Componentes reutilizáveis
-    ├── navigation/  # Tipos das rotas
-    └── screens/     # Telas: Home, Details e Quiz
+    ├── navigation/  # Abas e tipos das rotas
+    ├── screens/     # Telas: Home, Settings, Details, Quiz e Result
+    ├── theme/       # Cores, fontes e tema claro/escuro
+    └── utils/       # Funções auxiliares
 ```
 
 ## Próximos passos

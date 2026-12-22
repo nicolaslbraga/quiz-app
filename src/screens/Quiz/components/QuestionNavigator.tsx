@@ -1,5 +1,8 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import type { QuizAnswers } from '../../../navigation/types';
+import { useThemedStyles } from '../../../theme/ThemeContext';
+import type { Colors } from '../../../theme/colors';
+import { fonts } from '../../../theme/fonts';
 
 interface QuestionNavigatorProps {
   answers: QuizAnswers;
@@ -8,6 +11,7 @@ interface QuestionNavigatorProps {
 }
 
 const QuestionNavigator: React.FC<QuestionNavigatorProps> = ({ answers, currentIndex, onSelect }) => {
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.container}>
       {answers.map((answer, index) => {
@@ -20,7 +24,7 @@ const QuestionNavigator: React.FC<QuestionNavigatorProps> = ({ answers, currentI
             style={[styles.item, isAnswered && styles.answered, isCurrent && styles.current]}
             onPress={() => onSelect(index)}
             accessibilityRole="button"
-            accessibilityLabel={`Question ${index + 1}, ${isAnswered ? 'answered' : 'not answered'}`}
+            accessibilityLabel={`Questão ${index + 1}, ${isAnswered ? 'respondida' : 'não respondida'}`}
             accessibilityState={{ selected: isCurrent }}
           >
             <Text style={[styles.text, isAnswered && styles.answeredText]}>{index + 1}</Text>
@@ -31,7 +35,7 @@ const QuestionNavigator: React.FC<QuestionNavigatorProps> = ({ answers, currentI
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Colors) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -46,23 +50,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 8,
     borderWidth: 2,
-    borderColor: '#F2F2F2',
-    backgroundColor: '#F2F2F2',
+    borderColor: colors.track,
+    backgroundColor: colors.track,
   },
   answered: {
-    borderColor: '#21BDCA',
-    backgroundColor: '#21BDCA',
+    borderColor: colors.primary,
+    backgroundColor: colors.primary,
   },
   current: {
-    borderColor: '#333333',
+    borderColor: colors.text,
   },
   text: {
-    color: '#666666',
+    color: colors.textSecondary,
     fontSize: 13,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
   answeredText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
   },
 });
 

@@ -1,11 +1,14 @@
 import { View } from 'react-native';
 import { Svg, Circle, Text } from 'react-native-svg';
+import { useTheme } from '../../theme/ThemeContext';
+import { fonts } from '../../theme/fonts';
 
 interface CircularProgressProps {
   progress: number;
 }
 
 const CircularProgress: React.FC<CircularProgressProps> = ({ progress }) => {
+  const { colors, isDark } = useTheme();
   const radius = 41;
   const strokeWidth = 10;
   const circumference = 2 * Math.PI * radius;
@@ -19,7 +22,7 @@ const CircularProgress: React.FC<CircularProgressProps> = ({ progress }) => {
           cy={radius}
           r={radius - strokeWidth / 2}
           fill="transparent"
-          stroke="#FAFAFA"
+          stroke={isDark ? colors.track : '#FAFAFA'}
           strokeWidth={strokeWidth}
         />
         <Circle
@@ -28,16 +31,17 @@ const CircularProgress: React.FC<CircularProgressProps> = ({ progress }) => {
           r={radius - strokeWidth / 2}
           fill="transparent"
           stroke="#6FD0D7"
-          strokeWidth={strokeWidth}
+          strokeWidth={progress > 0 ? strokeWidth : 0}
+          transform={`rotate(-90 ${radius} ${radius})`}
           strokeDasharray={progressStrokeDasharray}
           strokeLinecap="round"
         />
         <Text
           x={radius}
           y={radius}
-          fill="#4E5C66"
+          fill={colors.text}
           fontSize={14}
-          fontWeight="bold"
+          fontFamily={fonts.semiBold}
           textAnchor="middle"
           alignmentBaseline="middle"
         >

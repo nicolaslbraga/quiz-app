@@ -1,0 +1,123 @@
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import Screen from '../../components/Screen';
+import { useTheme, useThemedStyles, type ThemeMode } from '../../theme/ThemeContext';
+import type { Colors } from '../../theme/colors';
+import { fonts } from '../../theme/fonts';
+import appConfig from '../../../app.json';
+
+const themeOptions: { mode: ThemeMode; label: string; description: string }[] = [
+  { mode: 'light', label: 'Claro', description: 'Sempre com fundo claro' },
+  { mode: 'dark', label: 'Escuro', description: 'Sempre com fundo escuro' },
+  { mode: 'system', label: 'Automático', description: 'Segue o tema do aparelho' },
+];
+
+const Settings = () => {
+  const { mode, setMode } = useTheme();
+  const styles = useThemedStyles(createStyles);
+
+  return (
+    <Screen>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <Text style={styles.title}>Configurações</Text>
+
+        <Text style={styles.sectionTitle}>Tema</Text>
+        <View style={styles.card} accessibilityRole="radiogroup">
+          {themeOptions.map((option, index) => {
+            const isSelected = option.mode === mode;
+
+            return (
+              <TouchableOpacity
+                key={option.mode}
+                style={[styles.row, index > 0 && styles.rowDivider]}
+                onPress={() => setMode(option.mode)}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: isSelected }}
+              >
+                <View style={styles.rowText}>
+                  <Text style={styles.label}>{option.label}</Text>
+                  <Text style={styles.description}>{option.description}</Text>
+                </View>
+                <View style={[styles.radio, isSelected && styles.radioSelected]}>
+                  {isSelected && <View style={styles.radioDot} />}
+                </View>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+
+        <Text style={styles.sectionTitle}>Sobre</Text>
+        <View style={styles.card}>
+          <View style={styles.row}>
+            <Text style={[styles.label, styles.rowText]}>Versão</Text>
+            <Text style={styles.description}>{appConfig.expo.version}</Text>
+          </View>
+        </View>
+      </ScrollView>
+    </Screen>
+  );
+};
+
+const createStyles = (colors: Colors) => StyleSheet.create({
+  title: {
+    marginBottom: 8,
+    color: colors.text,
+    fontSize: 22,
+    fontFamily: fonts.bold,
+  },
+  sectionTitle: {
+    marginTop: 24,
+    marginBottom: 12,
+    color: colors.textMuted,
+    fontSize: 14,
+    fontFamily: fonts.semiBold,
+  },
+  card: {
+    borderWidth: 1,
+    borderColor: colors.divider,
+    borderRadius: 10,
+    backgroundColor: colors.surface,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 16,
+  },
+  rowDivider: {
+    borderTopWidth: 1,
+    borderTopColor: colors.divider,
+  },
+  rowText: {
+    flex: 1,
+    gap: 2,
+  },
+  label: {
+    color: colors.text,
+    fontSize: 14,
+    fontFamily: fonts.semiBold,
+  },
+  description: {
+    color: colors.textMuted,
+    fontSize: 13,
+    fontFamily: fonts.regular,
+  },
+  radio: {
+    width: 22,
+    height: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: colors.border,
+    borderRadius: 11,
+  },
+  radioSelected: {
+    borderColor: colors.primary,
+  },
+  radioDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: colors.primary,
+  },
+});
+
+export default Settings;

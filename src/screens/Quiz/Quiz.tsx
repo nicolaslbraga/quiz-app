@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, type ScrollViewInstance } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { QuizAnswers, RootStackParamList } from '../../navigation/types';
+import Screen from '../../components/Screen';
 import Header from './components/Header';
 import ProgressBar from '../../components/progress/ProgressBar';
 import QuestionNavigator from './components/QuestionNavigator';
@@ -9,6 +10,9 @@ import QuizQuestion from './components/QuizQuestion';
 import QuizButtons from './components/QuizButtons';
 import FinishModal from './components/FinishModal';
 import Quizzes from '../../../data/Quizzes.json'
+import { useTheme, useThemedStyles } from '../../theme/ThemeContext';
+import type { Colors } from '../../theme/colors';
+import { fonts } from '../../theme/fonts';
 
 type QuizProps = NativeStackScreenProps<RootStackParamList, 'Quiz'>;
 type QuizData = (typeof Quizzes)[number];
@@ -23,6 +27,8 @@ const Quiz = ({ route, navigation }: QuizProps) => {
 };
 
 const QuizForm = ({ quiz, navigation }: { quiz: QuizData; navigation: QuizProps['navigation'] }) => {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const { questions } = quiz;
   const totalSeconds = quiz.durationInMinutes * 60;
 
@@ -68,14 +74,14 @@ const QuizForm = ({ quiz, navigation }: { quiz: QuizData; navigation: QuizProps[
   };
 
   return (
-    <View style={styles.container}>
+    <Screen>
       <Header title={quiz.title} remainingSeconds={totalSeconds - elapsedSeconds} />
 
       <ScrollView ref={scrollRef} style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.progress}>
-          <ProgressBar progress={(answeredCount / questions.length) * 100} color="#21BDCA" />
+          <ProgressBar progress={(answeredCount / questions.length) * 100} color={colors.primary} />
           <Text style={styles.textProgress}>
-            {`${answeredCount} of ${questions.length} answered`}
+            {`${answeredCount} de ${questions.length} respondidas`}
           </Text>
           <QuestionNavigator answers={answers} currentIndex={currentIndex} onSelect={goToQuestion} />
         </View>
@@ -103,17 +109,11 @@ const QuizForm = ({ quiz, navigation }: { quiz: QuizData; navigation: QuizProps[
         onCancel={() => setFinishModalVisible(false)}
         onConfirm={finishQuiz}
       />
-    </View>
+    </Screen>
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingHorizontal: 24,
-    paddingTop: '10%',
-    backgroundColor: '#FFFFFF',
-  },
+const createStyles = (colors: Colors) => StyleSheet.create({
   content: {
     flex: 1,
   },
@@ -122,9 +122,9 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   textProgress: {
-    color: '#999999',
+    color: colors.textMuted,
     fontSize: 14,
-    fontFamily: 'Nunito_400Regular',
+    fontFamily: fonts.regular,
   },
 });
 

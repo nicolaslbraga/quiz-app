@@ -1,5 +1,8 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useThemedStyles } from '../../../theme/ThemeContext';
+import type { Colors } from '../../../theme/colors';
+import { fonts } from '../../../theme/fonts';
 
 interface QuizButtonsProps {
   isFirst: boolean;
@@ -10,6 +13,7 @@ interface QuizButtonsProps {
 }
 
 const QuizButtons: React.FC<QuizButtonsProps> = ({ isFirst, isLast, onPrevious, onNext, onFinish }) => {
+  const styles = useThemedStyles(createStyles);
   const insets = useSafeAreaInsets();
 
   return (
@@ -19,17 +23,17 @@ const QuizButtons: React.FC<QuizButtonsProps> = ({ isFirst, isLast, onPrevious, 
         onPress={onPrevious}
         disabled={isFirst}
       >
-        <Text style={[styles.buttonText, styles.previousText, isFirst && styles.disabledText]}>Previous</Text>
+        <Text style={[styles.buttonText, styles.previousText, isFirst && styles.disabledText]}>Anterior</Text>
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.nextButton} onPress={isLast ? onFinish : onNext}>
-        <Text style={styles.buttonText}>{isLast ? 'Finish' : 'Next'}</Text>
+        <Text style={styles.buttonText}>{isLast ? 'Finalizar' : 'Próxima'}</Text>
       </TouchableOpacity>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Colors) => StyleSheet.create({
   bottomButtons: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -39,31 +43,31 @@ const styles = StyleSheet.create({
     flex: 1,
     borderRadius: 10,
     paddingVertical: 15,
-    backgroundColor: '#21BDCA',
+    backgroundColor: colors.primary,
   },
   previousButton: {
     flex: 1,
     marginRight: 8,
     borderRadius: 10,
     paddingVertical: 15,
-    backgroundColor: '#FFFFFF',
-    borderColor: '#21BDCA',
+    backgroundColor: colors.surface,
+    borderColor: colors.primary,
     borderWidth: 1,
   },
   disabledButton: {
-    borderColor: '#CCCCCC',
+    borderColor: colors.disabled,
   },
   buttonText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 14,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
     textAlign: 'center',
   },
   previousText: {
-    color: '#21BDCA',
+    color: colors.primary,
   },
   disabledText: {
-    color: '#CCCCCC',
+    color: colors.disabled,
   },
 });
 

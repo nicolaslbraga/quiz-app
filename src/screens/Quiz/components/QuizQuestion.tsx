@@ -1,4 +1,7 @@
 import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { useThemedStyles } from '../../../theme/ThemeContext';
+import type { Colors } from '../../../theme/colors';
+import { fonts } from '../../../theme/fonts';
 
 type QuizQuestionProps = {
   question: string;
@@ -9,6 +12,7 @@ type QuizQuestionProps = {
 };
 
 const QuizQuestion = ({ question, imageUrl, options, selectedOption, handleOptionPress }: QuizQuestionProps) => {
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.questionContainer}>
       <Text style={styles.title}>{question}</Text>
@@ -39,15 +43,15 @@ const QuizQuestion = ({ question, imageUrl, options, selectedOption, handleOptio
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Colors) => StyleSheet.create({
   questionContainer: {
     marginTop: 16,
     paddingBottom: 16,
   },
   title: {
-    color: '#333333',
+    color: colors.text,
     fontSize: 16,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
   containerImage: {
     marginTop: 16,
@@ -71,14 +75,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#FFFFFF',
+    borderColor: colors.surface,
     elevation: 4,
-    shadowColor: '#00000029',
+    shadowColor: colors.shadow,
     shadowOffset: {
       width: 0,
       height: 2,
     },
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
   },
   optionIndicator: {
     width: 20,
@@ -86,20 +90,20 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     marginRight: 16,
     borderWidth: 1,
-    borderColor: '#b8b8b8',
+    borderColor: colors.border,
   },
   selectedOption: {
-    borderColor: '#21BDCA',
-    backgroundColor: '#E1F1F2',
+    borderColor: colors.primary,
+    backgroundColor: colors.primarySoft,
   },
   selectedOptionIndicator: {
-    borderColor: '#21BDCA',
-    backgroundColor: '#21BDCA',
+    borderColor: colors.primary,
+    backgroundColor: colors.primary,
   },
   optionText: {
-    color: '#333333',
+    color: colors.text,
     fontSize: 14,
-    fontFamily: 'Montserrat_500Medium',
+    fontFamily: fonts.medium,
   },
 });
 

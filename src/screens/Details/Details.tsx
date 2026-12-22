@@ -1,8 +1,10 @@
-import { View, StyleSheet, ScrollView } from 'react-native';
+import { ScrollView } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
 import PopularCard from '../../components/cards/PopularCard';
 import Quizzes from '../../../data/Quizzes.json';
+import Screen from '../../components/Screen';
 import Header from './components/Header';
 import BriefQuiz from './components/BriefQuiz';
 import TextInfor from './components/TextInfor';
@@ -10,6 +12,7 @@ import TextInfor from './components/TextInfor';
 type DetailsScreenProps = NativeStackScreenProps<RootStackParamList, 'Details'>;
 
 const Details: React.FC<DetailsScreenProps> = ({ route }) => {
+  const insets = useSafeAreaInsets();
   const { cardId } = route.params;
   const selectedCard = Quizzes.find((card) => card.id === cardId);
   if (!selectedCard) {
@@ -17,9 +20,9 @@ const Details: React.FC<DetailsScreenProps> = ({ route }) => {
   }
 
   return (
-    <View style={styles.container}>
+    <Screen>
       <Header />
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
         <PopularCard
           title={selectedCard.title}
           icon={selectedCard.icon}
@@ -31,17 +34,8 @@ const Details: React.FC<DetailsScreenProps> = ({ route }) => {
         <BriefQuiz pointsPerQuestion={selectedCard.pointsPerQuestion} durationInMinutes={selectedCard.durationInMinutes} countQuestions={selectedCard.questions.length} />
         <TextInfor pointsPerQuestion={selectedCard.pointsPerQuestion} quizId={selectedCard.id} />
       </ScrollView>
-    </View>
+    </Screen>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingHorizontal: 24,
-    paddingTop: '10%',
-    backgroundColor: '#FFFFFF',
-  }
-});
 
 export default Details;

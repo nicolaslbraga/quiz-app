@@ -2,6 +2,9 @@ import { View, Text, StyleSheet, TouchableWithoutFeedback } from 'react-native';
 import Book from '../../assets/icons/Book';
 import Megaphone from '../../assets/icons/Megaphone';
 import ProgressBar from '../progress/ProgressBar';
+import { useTheme, useThemedStyles } from '../../theme/ThemeContext';
+import type { Colors } from '../../theme/colors';
+import { fonts } from '../../theme/fonts';
 
 interface RecentCardProps {
   title: string;
@@ -13,11 +16,13 @@ interface RecentCardProps {
 }
 
 const RecentCard: React.FC<RecentCardProps> = ({ title, subTitle, icon, color, progress, handlePress }) => {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   return (
     <TouchableWithoutFeedback onPress={handlePress}>
       <View style={styles.recentCard}>
         <View style={styles.recentIcon}>
-          {icon === 'book' && <Book />}
+          {icon === 'book' && <Book fill={colors.iconSurface} />}
           {icon === 'megaphone' && <Megaphone />}
         </View>
         <Text style={styles.titleRecentCard}>{title}</Text>
@@ -28,13 +33,13 @@ const RecentCard: React.FC<RecentCardProps> = ({ title, subTitle, icon, color, p
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Colors) => StyleSheet.create({
   recentCard: {
-    width: 155,
+    flex: 1,
     padding: 16,
     marginTop: 16,
     borderRadius: 10,
-    backgroundColor: '#FAFAFD',
+    backgroundColor: colors.surfaceMuted,
   },
   recentIcon: {
     justifyContent: 'center',
@@ -42,28 +47,28 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     elevation: 4,
-    shadowColor: '#00000029',
+    shadowColor: colors.shadow,
     shadowOffset: {
       width: 0,
       height: 2,
     },
     borderRadius: 10,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.iconSurface,
   },
   titleRecentCard: {
     marginTop: 16,
     marginBottom: 8,
-    color: '#333333',
+    color: colors.text,
     fontSize: 14,
     lineHeight: 17.07,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
   subTitleRecentCard: {
     marginBottom: 16,
-    color: '#999999',
+    color: colors.textMuted,
     fontSize: 12,
     lineHeight: 16.37,
-    fontFamily: 'Nunito_400Regular',
+    fontFamily: fonts.regular,
   },
 });
 

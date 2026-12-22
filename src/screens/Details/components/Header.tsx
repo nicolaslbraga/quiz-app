@@ -1,11 +1,14 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import ArrowBack from '../../../assets/icons/ArrowBack';
-import More from '../../../assets/icons/More';
+import { useThemedStyles } from '../../../theme/ThemeContext';
+import type { Colors } from '../../../theme/colors';
+import { fonts } from '../../../theme/fonts';
 
 interface HeaderProps { }
 
 const Header: React.FC<HeaderProps> = () => {
+  const styles = useThemedStyles(createStyles);
   const navigation = useNavigation();
   const handleGoBack = () => {
     navigation.goBack();
@@ -14,23 +17,20 @@ const Header: React.FC<HeaderProps> = () => {
   return (
     <View style={styles.header}>
       <View style={styles.alignment}>
-        <TouchableOpacity onPress={handleGoBack} style={styles.backButton}>
+        <TouchableOpacity onPress={handleGoBack} style={styles.backButton} accessibilityRole="button" accessibilityLabel="Voltar">
           <ArrowBack />
         </TouchableOpacity>
-        <Text style={styles.title}>Detail Quiz</Text>
+        <Text style={styles.title}>Detalhes do quiz</Text>
       </View>
-      <TouchableOpacity >
-        <More />
-      </TouchableOpacity>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Colors) => StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingBottom: '10%',
+    paddingBottom: 24,
   },
   alignment: {
     flex: 1,
@@ -41,9 +41,9 @@ const styles = StyleSheet.create({
     marginRight: 16,
   },
   title: {
-    color: '#333333',
+    color: colors.text,
     fontSize: 16,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
 });
 

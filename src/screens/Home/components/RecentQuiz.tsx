@@ -1,56 +1,49 @@
-import { View, Text, StyleSheet, FlatList } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import RecentCard from '../../../components/cards/RecentCard';
 import Quizzes from '../../../../data/Quizzes.json';
-import { useNavigation } from '@react-navigation/native';
+import { useThemedStyles } from '../../../theme/ThemeContext';
+import type { Colors } from '../../../theme/colors';
+import { fonts } from '../../../theme/fonts';
 
-interface RecentQuizProps { }
+const recentQuizzes = Quizzes.filter((quiz) => quiz.isRecent);
 
-const RecentQuiz: React.FC<RecentQuizProps> = () => {
+const RecentQuiz = () => {
+  const styles = useThemedStyles(createStyles);
   const navigation = useNavigation();
-
-  const handlePressRecentQuiz = (cardId: number) => {
-    navigation.navigate('Details', { cardId });
-  };
-  const RecentQuizzes = Quizzes.filter((quiz) => quiz.isRecent === true);
 
   return (
     <View style={styles.recentQuiz}>
-      <Text style={styles.titleRecentQuiz}>Recent Quiz</Text>
-      <FlatList
-        data={RecentQuizzes}
-        contentContainerStyle={styles.flatListContainer}
-        renderItem={({ item }) => (
+      <Text style={styles.titleRecentQuiz}>Quizzes recentes</Text>
+      <View style={styles.cards}>
+        {recentQuizzes.map((quiz) => (
           <RecentCard
-            title={item.title}
-            subTitle={`You completed 50%`}
+            key={quiz.id}
+            title={quiz.title}
+            subTitle="50% concluído"
             progress={50}
-            icon={item.icon}
-            color={item.color}
-            handlePress={() => handlePressRecentQuiz(item.id)}
+            icon={quiz.icon}
+            color={quiz.color}
+            handlePress={() => navigation.navigate('Details', { cardId: quiz.id })}
           />
-        )}
-      />
+        ))}
+      </View>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Colors) => StyleSheet.create({
   recentQuiz: {
-    paddingTop: '8%',
-    width: '100%',
+    paddingTop: 24,
   },
   titleRecentQuiz: {
-    color: '#999999',
+    color: colors.textMuted,
     fontSize: 14,
-    lineHeight: 17.07,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
-  flatListContainer: {
+  cards: {
     flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 20,
-
+    gap: 16,
   },
 });
 

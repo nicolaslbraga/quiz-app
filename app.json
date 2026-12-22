@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "quiz-test",
-    "slug": "quiz-test",
+    "name": "Quiz App",
+    "slug": "quiz-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true
     },

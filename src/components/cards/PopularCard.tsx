@@ -5,18 +5,21 @@ import Soccer from '../../assets/icons/Soccer';
 import Music from '../../assets/icons/Music';
 import Book from '../../assets/icons/Book';
 import Megaphone from '../../assets/icons/Megaphone';
+import { useThemedStyles } from '../../theme/ThemeContext';
+import type { Colors } from '../../theme/colors';
+import { fonts } from '../../theme/fonts';
 
 interface PopularCardProps {
   title: string;
   icon?: string;
   color?: string;
   rate?: number;
-  isPopular?: boolean;
   countQuestions?: number;
   onPress: () => void;
 }
 
 const PopularCard: React.FC<PopularCardProps> = ({ title, icon, color, rate, countQuestions, onPress }) => {
+  const styles = useThemedStyles(createStyles);
   return (
     <TouchableWithoutFeedback onPress={onPress}>
       <View style={styles.popularCard}>
@@ -35,14 +38,14 @@ const PopularCard: React.FC<PopularCardProps> = ({ title, icon, color, rate, cou
 
         <View style={styles.alingmentStar}>
           <Star />
-          <Text>{rate}</Text>
+          <Text style={styles.rate}>{rate}</Text>
         </View>
       </View>
     </TouchableWithoutFeedback >
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Colors) => StyleSheet.create({
   popularCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -50,12 +53,12 @@ const styles = StyleSheet.create({
     marginBottom: '4%',
     borderRadius: 10,
     elevation: 4,
-    shadowColor: '#00000029',
+    shadowColor: colors.shadow,
     shadowOffset: {
       width: 0,
       height: 2,
     },
-    backgroundColor: '#FFFF',
+    backgroundColor: colors.surface,
   },
   popularIcon: {
     justifyContent: 'center',
@@ -70,19 +73,25 @@ const styles = StyleSheet.create({
   },
   titlePopularCard: {
     marginBottom: 8,
-    color: '#333333',
+    color: colors.text,
     fontSize: 14,
     lineHeight: 17.07,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
   subTitlePopularCard: {
-    color: '#999999',
+    color: colors.textMuted,
     fontSize: 12,
     lineHeight: 16.37,
-    fontFamily: 'Nunito_400Regular',
+    fontFamily: fonts.regular,
+  },
+  rate: {
+    color: colors.text,
+    fontSize: 14,
+    fontFamily: fonts.regular,
   },
   alingmentStar: {
     flexDirection: 'row',
+    alignItems: 'center',
     gap: 4,
   },
 });

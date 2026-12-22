@@ -1,27 +1,25 @@
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import Bell from '../../../assets/icons/Bell';
+import { View, Text, StyleSheet } from 'react-native';
+import { useThemedStyles } from '../../../theme/ThemeContext';
+import type { Colors } from '../../../theme/colors';
+import { fonts } from '../../../theme/fonts';
 
 interface HeaderProps { }
 
 const Header: React.FC<HeaderProps> = () => {
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.header}>
       <View style={styles.alignment}>
-        <TouchableOpacity>
-          <View style={styles.avatarIcon} />
-        </TouchableOpacity>
+        <View style={styles.avatarIcon} />
         <Text style={styles.title}>
-          <Text style={styles.titleVariable}>Hello,</Text> Jessica
+          <Text style={styles.titleVariable}>Olá,</Text> Jessica
         </Text>
       </View>
-      <TouchableOpacity>
-        <Bell />
-      </TouchableOpacity>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: Colors) => StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -37,16 +35,16 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#C4C4C4',
+    backgroundColor: colors.avatar,
   },
   title: {
-    color: '#333333',
+    color: colors.text,
     fontSize: 16,
-    fontFamily: 'Montserrat_600SemiBold',
+    fontFamily: fonts.semiBold,
   },
   titleVariable: {
-    color: '#999999',
-    fontFamily: 'Montserrat_500Medium',
+    color: colors.textMuted,
+    fontFamily: fonts.medium,
   },
 });
 
