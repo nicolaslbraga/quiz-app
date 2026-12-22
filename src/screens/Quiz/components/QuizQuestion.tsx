@@ -5,11 +5,10 @@ type QuizQuestionProps = {
   imageUrl: string;
   options: { id: number; option: string; isCorrect: boolean }[];
   selectedOption: number | null;
-  activeQuestionResult: boolean | null;
   handleOptionPress: (optionId: number) => void;
 };
 
-const QuizQuestion = ({ question, imageUrl, options, selectedOption, activeQuestionResult, handleOptionPress }: QuizQuestionProps) => {
+const QuizQuestion = ({ question, imageUrl, options, selectedOption, handleOptionPress }: QuizQuestionProps) => {
   return (
     <View style={styles.questionContainer}>
       <Text style={styles.title}>{question}</Text>
@@ -23,28 +22,13 @@ const QuizQuestion = ({ question, imageUrl, options, selectedOption, activeQuest
             style={[
               styles.optionButton,
               selectedOption === option.id ? styles.selectedOption : null,
-              activeQuestionResult !== null
-                ? option.isCorrect
-                  ? styles.correctOption
-                  : selectedOption === option.id
-                    ? styles.incorrectOption
-                    : null
-                : null,
             ]}
             onPress={() => handleOptionPress(option.id)}
-            disabled={activeQuestionResult !== null}
           >
             <View
               style={[
                 styles.optionIndicator,
                 selectedOption === option.id ? styles.selectedOptionIndicator : null,
-                activeQuestionResult !== null
-                  ? option.isCorrect
-                    ? styles.selectedOptionCorrect
-                    : selectedOption === option.id
-                      ? styles.selectedOptionIncorrect
-                      : null
-                  : null,
               ]}
             />
             <Text style={styles.optionText}>{option.option}</Text>
@@ -57,7 +41,8 @@ const QuizQuestion = ({ question, imageUrl, options, selectedOption, activeQuest
 
 const styles = StyleSheet.create({
   questionContainer: {
-    marginTop: 24,
+    marginTop: 16,
+    paddingBottom: 16,
   },
   title: {
     color: '#333333',
@@ -65,9 +50,9 @@ const styles = StyleSheet.create({
     fontFamily: 'Montserrat_600SemiBold',
   },
   containerImage: {
-    marginTop: 24,
+    marginTop: 16,
     width: '100%',
-    height: 200,
+    height: 150,
     borderRadius: 10,
     overflow: 'hidden',
   },
@@ -76,8 +61,8 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   questionItems: {
-    marginTop: 24,
-    gap: 16,
+    marginTop: 16,
+    gap: 12,
   },
   optionButton: {
     flexDirection: 'row',
@@ -85,6 +70,8 @@ const styles = StyleSheet.create({
     padding: 13,
     paddingHorizontal: 16,
     borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#FFFFFF',
     elevation: 4,
     shadowColor: '#00000029',
     shadowOffset: {
@@ -102,40 +89,18 @@ const styles = StyleSheet.create({
     borderColor: '#b8b8b8',
   },
   selectedOption: {
-    borderColor: '#b8b8b8',
-    borderWidth: 1,
-    backgroundColor: '#ffffff',
+    borderColor: '#21BDCA',
+    backgroundColor: '#E1F1F2',
   },
   selectedOptionIndicator: {
-    borderColor: '#b8b8b8',
-    borderWidth: 1,
-    backgroundColor: '#b8b8b8',
+    borderColor: '#21BDCA',
+    backgroundColor: '#21BDCA',
   },
   optionText: {
     color: '#333333',
     fontSize: 14,
     fontFamily: 'Montserrat_500Medium',
   },
-  correctOption: {
-    borderColor: '#b7f3d2',
-    borderWidth: 1,
-    backgroundColor: '#b7f3d2',
-  },
-  selectedOptionCorrect: {
-    borderColor: '#219653',
-    borderWidth: 1,
-    backgroundColor: '#219653',
-  },
-  incorrectOption: {
-    borderColor: '#F6E5E5',
-    borderWidth: 1,
-    backgroundColor: '#F6E5E5',
-  },
-  selectedOptionIncorrect: {
-    borderColor: '#FF6967',
-    borderWidth: 1,
-    backgroundColor: '#FF6967',
-  }
 });
 
 export default QuizQuestion;

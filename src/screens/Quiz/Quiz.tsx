@@ -1,113 +1,108 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { View, Text, StyleSheet, ScrollView, type ScrollViewInstance } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { RootStackParamList } from '../../navigation/types';
+import type { QuizAnswers, RootStackParamList } from '../../navigation/types';
 import Header from './components/Header';
 import ProgressBar from '../../components/progress/ProgressBar';
-import QuizModal from '../../components/QuizModal';
+import QuestionNavigator from './components/QuestionNavigator';
 import QuizQuestion from './components/QuizQuestion';
 import QuizButtons from './components/QuizButtons';
+import FinishModal from './components/FinishModal';
 import Quizzes from '../../../data/Quizzes.json'
 
-const Quiz = ({ route }: NativeStackScreenProps<RootStackParamList, 'Quiz'>) => {
-  const [selectedOption, setSelectedOption] = useState<number | null>(null);
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [isQuizComplete, setIsQuizComplete] = useState(false);
-  const [isModalVisible, setModalVisible] = useState(false);
-  const [score, setScore] = useState(0);
-  const [isWaiting, setIsWaiting] = useState(false);
-  const [activeQuestionResult, setActiveQuestionResult] = useState<boolean | null>(null);
+type QuizProps = NativeStackScreenProps<RootStackParamList, 'Quiz'>;
+type QuizData = (typeof Quizzes)[number];
 
-  const navigation = useNavigation();
-  const { quizId } = route.params;
-  const getQuestionsByQuizId = (quizId: number) => {
-    return Quizzes.filter(quiz => quiz.id === quizId)[0].questions;
+const Quiz = ({ route, navigation }: QuizProps) => {
+  const quiz = Quizzes.find(({ id }) => id === route.params.quizId);
+  if (!quiz) {
+    return null;
   }
 
-  const questions = getQuestionsByQuizId(quizId);
-  const currentQuestion = questions[currentQuestionIndex];
+  return <QuizForm quiz={quiz} navigation={navigation} />;
+};
+
+const QuizForm = ({ quiz, navigation }: { quiz: QuizData; navigation: QuizProps['navigation'] }) => {
+  const { questions } = quiz;
+  const totalSeconds = quiz.durationInMinutes * 60;
+
+  const [answers, setAnswers] = useState<QuizAnswers>(() => questions.map(() => null));
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [isFinishModalVisible, setFinishModalVisible] = useState(false);
+  const scrollRef = useRef<ScrollViewInstance>(null);
+
+  const currentQuestion = questions[currentIndex];
+  const answeredCount = answers.filter((answer) => answer !== null).length;
+  const isTimeOver = elapsedSeconds >= totalSeconds;
+
+  // Measured from the start time, so it stays right if the app goes to the background.
+  useEffect(() => {
+    const startedAt = Date.now();
+    const interval = setInterval(() => {
+      const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+      setElapsedSeconds(Math.min(elapsed, totalSeconds));
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [totalSeconds]);
+
+  const finishQuiz = useCallback(() => {
+    setFinishModalVisible(false);
+    navigation.replace('Result', { quizId: quiz.id, answers, elapsedSeconds });
+  }, [navigation, quiz.id, answers, elapsedSeconds]);
 
   useEffect(() => {
-    setSelectedOption(null);
-  }, [currentQuestion]);
+    if (isTimeOver) {
+      finishQuiz();
+    }
+  }, [isTimeOver]);
+
+  const goToQuestion = (index: number) => {
+    setCurrentIndex(index);
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  };
 
   const handleOptionPress = (optionId: number) => {
-    setSelectedOption(optionId);
-    const selectedOptionData = currentQuestion.options.find(option => option.id === optionId);
-
-    if (selectedOptionData && selectedOptionData.isCorrect) {
-      setScore(score + 1);
-    }
-  };
-
-  const handleNextQuestion = () => {
-    if (currentQuestionIndex < questions.length - 1) {
-      setIsWaiting(true);
-      setActiveQuestionResult(true);
-
-      setTimeout(() => {
-        setCurrentQuestionIndex(currentQuestionIndex + 1);
-        setIsWaiting(false);
-        setActiveQuestionResult(null);
-
-      }, 2000);
-
-    } else {
-      setIsQuizComplete(true);
-      setModalVisible(true);
-    }
-  };
-
-  const handlePreviusButton = () => {
-    if (currentQuestionIndex > 0) {
-      setCurrentQuestionIndex(currentQuestionIndex - 1);
-    }
-  };
-
-  const handleModalClose = () => {
-    setIsQuizComplete(false);
-    setCurrentQuestionIndex(0);
-    setModalVisible(false);
-
-    navigation.reset({
-      index: 0,
-      routes: [{ name: 'Home' }],
-    });
+    setAnswers((previous) => previous.map((answer, index) => (index === currentIndex ? optionId : answer)));
   };
 
   return (
     <View style={styles.container}>
-      <Header title={Quizzes.find((quiz) => quiz.id === quizId)?.title || ''}
-        durationInMinutes={Quizzes.find((quiz) => quiz.id === quizId)?.durationInMinutes || 0} />
+      <Header title={quiz.title} remainingSeconds={totalSeconds - elapsedSeconds} />
 
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView ref={scrollRef} style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.progress}>
-          <ProgressBar progress={isQuizComplete && isModalVisible ? 100 : (currentQuestionIndex / questions.length) * 100}
-            color="#21BDCA" />
+          <ProgressBar progress={(answeredCount / questions.length) * 100} color="#21BDCA" />
           <Text style={styles.textProgress}>
-            {`Completed ${Math.round((currentQuestionIndex / questions.length) * 100)}%`}
+            {`${answeredCount} of ${questions.length} answered`}
           </Text>
+          <QuestionNavigator answers={answers} currentIndex={currentIndex} onSelect={goToQuestion} />
         </View>
 
         <QuizQuestion
           question={currentQuestion.question}
           imageUrl={currentQuestion.imageUrl}
-          options={currentQuestion.options.map(option => ({ id: option.id, option: option.option, isCorrect: option.isCorrect }))}
-          selectedOption={selectedOption}
-          activeQuestionResult={activeQuestionResult}
-          handleOptionPress={(optionId: number) => handleOptionPress(Number(optionId))}
-        />
-
-        <QuizButtons
-          handlePreviusButton={handlePreviusButton}
-          handleNextQuestion={handleNextQuestion}
-          selectedOption={selectedOption}
-          isWaiting={isWaiting}
+          options={currentQuestion.options}
+          selectedOption={answers[currentIndex]}
+          handleOptionPress={handleOptionPress}
         />
       </ScrollView>
 
-      <QuizModal isVisible={isModalVisible} onClose={handleModalClose} score={score} />
+      <QuizButtons
+        isFirst={currentIndex === 0}
+        isLast={currentIndex === questions.length - 1}
+        onPrevious={() => goToQuestion(currentIndex - 1)}
+        onNext={() => goToQuestion(currentIndex + 1)}
+        onFinish={() => setFinishModalVisible(true)}
+      />
+
+      <FinishModal
+        isVisible={isFinishModalVisible}
+        unansweredCount={questions.length - answeredCount}
+        onCancel={() => setFinishModalVisible(false)}
+        onConfirm={finishQuiz}
+      />
     </View>
   );
 };
@@ -119,9 +114,12 @@ const styles = StyleSheet.create({
     paddingTop: '10%',
     backgroundColor: '#FFFFFF',
   },
+  content: {
+    flex: 1,
+  },
   progress: {
-    marginTop: '5%',
-    gap: 16,
+    marginTop: 8,
+    gap: 12,
   },
   textProgress: {
     color: '#999999',

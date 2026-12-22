@@ -25,6 +25,7 @@ const Details: React.FC<DetailsScreenProps> = ({ route }) => {
           icon={selectedCard.icon}
           color={selectedCard.color}
           rate={selectedCard.rate}
+          countQuestions={selectedCard.questions.length}
           onPress={() => { }}
         />
         <BriefQuiz pointsPerQuestion={selectedCard.pointsPerQuestion} durationInMinutes={selectedCard.durationInMinutes} countQuestions={selectedCard.questions.length} />
