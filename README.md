@@ -39,8 +39,8 @@
 Você precisa do [Node.js](https://nodejs.org/), para abrir no celular, do app [Expo Go](https://expo.dev/go).
 
 ```bash
-git clone https://github.com/nicolaslbraga/quiz-test.git
-cd quiz-test
+git clone https://github.com/nicolaslbraga/quiz-app.git
+cd quiz-app
 npm install
 npx expo start
 ```
