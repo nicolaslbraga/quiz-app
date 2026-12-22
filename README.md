@@ -31,6 +31,7 @@
 - Sem internet no meio do quiz, as respostas ficam no aparelho e são enviadas quando a conexão volta
 - Histórico de notas e média de acertos
 - Avaliação dos quizzes com estrelas e nota média de todos os usuários
+- Área de administração para criar, editar e apagar quizzes e ver os usuários
 - Tema claro, escuro ou automático, com a escolha salva no aparelho
 - API própria, que guarda os quizzes e corrige as respostas no servidor
 
@@ -88,11 +89,16 @@ Depois, escolha onde abrir:
 | `PUT /api/quizzes/:id/attempt` | Salva o quiz em andamento |
 | `DELETE /api/quizzes/:id/attempt` | Descarta o quiz em andamento |
 | `PUT /api/quizzes/:id/rating` | Avalia o quiz, de 1 a 5 |
+| `GET /api/admin/quizzes/:id` | Devolve um quiz com as respostas certas, só para administradores |
+| `POST /api/admin/quizzes` | Cria um quiz, só para administradores |
+| `PUT /api/admin/quizzes/:id` | Edita um quiz, só para administradores |
+| `DELETE /api/admin/quizzes/:id` | Apaga um quiz e o histórico dele, só para administradores |
+| `POST /api/admin/svg` | Confere e limpa o SVG do visual de um quiz, só para administradores |
 | `GET /api/users` | Lista as contas, só para administradores |
 | `GET /api/progress` | Devolve histórico, avaliações e quizzes em andamento |
 | `DELETE /api/progress` | Apaga todo o progresso |
 
-As rotas de quizzes, `progress`, `users`, `me`, `email` e `password` exigem login, com o cabeçalho `Authorization: Bearer <token>`. O banco guarda só o hash das senhas e dos tokens, e a sessão dura 30 dias.
+As rotas de quizzes, `progress`, `users`, `admin`, `me`, `email` e `password` exigem login, com o cabeçalho `Authorization: Bearer <token>`. O banco guarda só o hash das senhas e dos tokens, e a sessão dura 30 dias.
 
 As configurações são opcionais e estão em [`api/.env.example`](api/.env.example). Para usar um PostgreSQL de verdade, defina `DATABASE_URL`.
 
@@ -123,7 +129,7 @@ npm --prefix api test
     ├── navigation/  # Abas e tipos das rotas
     ├── progress/    # Progresso da conta e envio das respostas
     ├── quizzes/     # Quizzes carregados da API
-    ├── screens/     # Telas: Login, cadastro, senha, Home, History, Settings, Details, Quiz e Result
+    ├── screens/     # Telas: Login, cadastro, senha, Home, History, Settings, Details, Quiz, Result e Admin
     ├── theme/       # Cores, fontes e tema claro/escuro
     └── utils/       # Funções auxiliares
 ```
@@ -135,7 +141,7 @@ npm --prefix api test
 - [x] Criar a API com banco de dados
 - [x] Criar contas e login
 - [x] Salvar o progresso na conta
-- [ ] Criar a área de administração
+- [x] Criar a área de administração
 - [ ] Criar testes automatizados do app
 
 ## Licença

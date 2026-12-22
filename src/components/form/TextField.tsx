@@ -20,7 +20,7 @@ const TextField: React.FC<TextFieldProps> = ({ label, error, isPassword = false,
       <Text style={styles.label}>{label}</Text>
       <View style={[styles.field, error !== undefined && styles.fieldError]}>
         <TextInput
-          style={styles.input}
+          style={[styles.input, inputProps.multiline && styles.multiline]}
           placeholderTextColor={colors.textMuted}
           secureTextEntry={isHidden}
           accessibilityLabel={label}
@@ -72,6 +72,12 @@ const createStyles = (colors: Colors) => StyleSheet.create({
     // Below 16, iPhone browsers zoom in when the field is focused.
     fontSize: 16,
     fontFamily: fonts.regular,
+  },
+  multiline: {
+    minHeight: 80,
+    // Long texts scroll inside the field.
+    maxHeight: 160,
+    textAlignVertical: 'top',
   },
   toggle: {
     paddingVertical: 14,

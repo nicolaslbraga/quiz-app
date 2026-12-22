@@ -4,6 +4,7 @@ import Computer from '../../assets/icons/Computer';
 import Megaphone from '../../assets/icons/Megaphone';
 import Music from '../../assets/icons/Music';
 import Soccer from '../../assets/icons/Soccer';
+import QuizIcon from './QuizIcon';
 import ProgressBar from '../progress/ProgressBar';
 import { useTheme, useThemedStyles } from '../../theme/ThemeContext';
 import type { Colors } from '../../theme/colors';
@@ -14,22 +15,28 @@ interface RecentCardProps {
   subTitle: string;
   progress: number;
   icon?: string;
+  svg: string | null;
+  color: string;
   handlePress: () => void;
 }
 
-const RecentCard: React.FC<RecentCardProps> = ({ title, subTitle, icon, progress, handlePress }) => {
+const RecentCard: React.FC<RecentCardProps> = ({ title, subTitle, icon, svg, color, progress, handlePress }) => {
   const { colors } = useTheme();
   const styles = useThemedStyles(createStyles);
   return (
     <TouchableWithoutFeedback onPress={handlePress}>
       <View style={styles.recentCard}>
-        <View style={styles.recentIcon}>
-          {icon === 'book' && <Book fill={colors.iconSurface} />}
-          {icon === 'megaphone' && <Megaphone />}
-          {icon === 'computer' && <Computer />}
-          {icon === 'soccer' && <Soccer />}
-          {icon === 'music' && <Music />}
-        </View>
+        {svg ? (
+          <QuizIcon svg={svg} color={color} size={40} />
+        ) : (
+          <View style={styles.recentIcon}>
+            {icon === 'book' && <Book fill={colors.iconSurface} />}
+            {icon === 'megaphone' && <Megaphone />}
+            {icon === 'computer' && <Computer />}
+            {icon === 'soccer' && <Soccer />}
+            {icon === 'music' && <Music />}
+          </View>
+        )}
         <Text style={styles.titleRecentCard}>{title}</Text>
         <Text style={styles.subTitleRecentCard}>{subTitle}</Text>
         <ProgressBar progress={progress} />

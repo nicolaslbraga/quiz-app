@@ -18,6 +18,9 @@ export type RootStackParamList = {
   ChangeEmail: undefined;
   ChangePassword: undefined;
   Users: undefined;
+  Quizzes: undefined;
+  /** Without a quizId, creates a new quiz. */
+  QuizEditor: { quizId?: number };
 };
 
 export type AuthStackParamList = {

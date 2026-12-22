@@ -19,6 +19,7 @@ const QuizList = () => {
           key={quiz.id}
           title={quiz.title}
           icon={quiz.icon}
+          svg={quiz.svg}
           color={quiz.color}
           averageRating={quiz.averageRating}
           countQuestions={quiz.questions.length}

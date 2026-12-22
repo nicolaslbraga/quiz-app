@@ -24,6 +24,10 @@ const Result = ({ route, navigation }: NativeStackScreenProps<RootStackParamList
     return null;
   }
 
+  // An admin may have changed the questions after this result.
+  const canReview =
+    quiz.questions.length === total &&
+    quiz.questions.every(({ options }, index) => options.some(({ id }) => id === correctOptionIds[index]));
   const percentage = toPercentage(correctCount, total);
 
   return (
@@ -49,7 +53,10 @@ const Result = ({ route, navigation }: NativeStackScreenProps<RootStackParamList
         <QuizRating quizId={quizId} />
 
         <Text style={styles.sectionTitle}>Revise suas respostas</Text>
-        {quiz.questions.map((question, index) => (
+        {!canReview && (
+          <Text style={styles.changed}>Este quiz mudou depois da sua resposta, então a revisão não está mais disponível.</Text>
+        )}
+        {canReview && quiz.questions.map((question, index) => (
           <QuestionReview
             key={index}
             number={index + 1}
@@ -79,6 +86,11 @@ const createStyles = (colors: Colors) => StyleSheet.create({
     alignItems: 'center',
     gap: 16,
     marginBottom: 16,
+  },
+  changed: {
+    color: colors.textSecondary,
+    fontSize: 14,
+    fontFamily: fonts.regular,
   },
   quizTitle: {
     color: colors.text,

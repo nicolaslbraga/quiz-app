@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { FlatList, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { FlatList, View, Text, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { fetchUsers, type UserList } from '../../api/users';
-import ArrowBack from '../../assets/icons/ArrowBack';
+import BackHeader from '../../components/BackHeader';
 import LoadStatus from '../../components/LoadStatus';
 import Screen from '../../components/Screen';
 import { useThemedStyles } from '../../theme/ThemeContext';
@@ -13,7 +12,6 @@ import { formatDate } from '../../utils/formatDate';
 
 const Users = () => {
   const styles = useThemedStyles(createStyles);
-  const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const [list, setList] = useState<UserList | null>(null);
   const [hasError, setHasError] = useState(false);
@@ -32,12 +30,7 @@ const Users = () => {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} accessibilityRole="button" accessibilityLabel="Voltar">
-          <ArrowBack />
-        </TouchableOpacity>
-        <Text style={styles.title}>Usuários</Text>
-      </View>
+      <BackHeader title="Usuários" />
 
       {list ? (
         <FlatList
@@ -71,17 +64,6 @@ const Users = () => {
 };
 
 const createStyles = (colors: Colors) => StyleSheet.create({
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 16,
-    paddingBottom: 24,
-  },
-  title: {
-    color: colors.text,
-    fontSize: 16,
-    fontFamily: fonts.semiBold,
-  },
   content: {
     gap: 12,
   },

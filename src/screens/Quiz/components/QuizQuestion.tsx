@@ -6,7 +6,7 @@ import { fonts } from '../../../theme/fonts';
 
 type QuizQuestionProps = {
   question: string;
-  imageUrl: string;
+  imageUrl: string | null;
   options: QuizOption[];
   selectedOption: number | null;
   handleOptionPress: (optionId: number) => void;
@@ -17,9 +17,11 @@ const QuizQuestion = ({ question, imageUrl, options, selectedOption, handleOptio
   return (
     <View style={styles.questionContainer}>
       <Text style={styles.title}>{question}</Text>
-      <View style={styles.containerImage}>
-        <Image style={styles.image} source={{ uri: imageUrl }} />
-      </View>
+      {imageUrl !== null && (
+        <View style={styles.containerImage}>
+          <Image style={styles.image} source={{ uri: imageUrl }} />
+        </View>
+      )}
       <View style={styles.questionItems}>
         {options.map((option) => (
           <TouchableOpacity

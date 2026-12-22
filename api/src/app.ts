@@ -5,6 +5,7 @@ import type { Database } from './database.ts';
 import { createMailer, type SendMail } from './mail.ts';
 import { registerPasswordResetRoutes } from './passwordReset.ts';
 import { registerProgressRoutes } from './progress.ts';
+import { registerQuizEditorRoutes } from './quizEditor.ts';
 import { registerQuizRoutes } from './quizzes.ts';
 import { registerUserRoutes } from './users.ts';
 
@@ -61,6 +62,7 @@ export function buildApp(
     adminRoutes.addHook('onRequest', requireUser(db));
     adminRoutes.addHook('onRequest', requireAdmin);
     registerUserRoutes(adminRoutes, db);
+    registerQuizEditorRoutes(adminRoutes, db);
   });
 
   return app;

@@ -78,16 +78,28 @@ const Settings = () => {
         {role === 'admin' && (
           <>
             <Text style={styles.sectionTitle}>Administração</Text>
-            <TouchableOpacity
-              style={[styles.card, styles.row]}
-              onPress={() => navigation.navigate('Users')}
-              accessibilityRole="button"
-            >
-              <View style={styles.rowText}>
-                <Text style={styles.label}>Usuários</Text>
-                <Text style={styles.description}>Contas criadas no app</Text>
-              </View>
-            </TouchableOpacity>
+            <View style={styles.card}>
+              <TouchableOpacity
+                style={styles.row}
+                onPress={() => navigation.navigate('Quizzes')}
+                accessibilityRole="button"
+              >
+                <View style={styles.rowText}>
+                  <Text style={styles.label}>Quizzes</Text>
+                  <Text style={styles.description}>Criar, editar e apagar</Text>
+                </View>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.row, styles.rowDivider]}
+                onPress={() => navigation.navigate('Users')}
+                accessibilityRole="button"
+              >
+                <View style={styles.rowText}>
+                  <Text style={styles.label}>Usuários</Text>
+                  <Text style={styles.description}>Contas criadas no app</Text>
+                </View>
+              </TouchableOpacity>
+            </View>
           </>
         )}
 

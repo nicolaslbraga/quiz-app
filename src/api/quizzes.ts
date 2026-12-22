@@ -8,7 +8,7 @@ export interface QuizOption {
 export interface QuizQuestion {
   id: number;
   question: string;
-  imageUrl: string;
+  imageUrl: string | null;
   options: QuizOption[];
 }
 
@@ -17,6 +17,8 @@ export interface Quiz {
   title: string;
   icon: string;
   color: string;
+  /** The quiz's own picture, drawn instead of the icon. */
+  svg: string | null;
   pointsPerQuestion: number;
   durationInMinutes: number;
   /** Average of all users, from 1 to 5. null while nobody rated the quiz. */

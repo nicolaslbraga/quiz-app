@@ -55,6 +55,8 @@ const RecentQuiz = () => {
             subTitle={subTitle}
             progress={progress}
             icon={quiz.icon}
+            svg={quiz.svg}
+            color={quiz.color}
             handlePress={() => navigation.navigate('Details', { cardId: quiz.id })}
           />
         ))}

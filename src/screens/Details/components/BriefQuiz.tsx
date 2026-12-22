@@ -36,7 +36,7 @@ const BriefQuiz: React.FC<BriefQuizProps> = ({ pointsPerQuestion, durationInMinu
         </View>
 
         <View style={styles.text}>
-          <Text style={styles.titleBrief}>{countQuestions} questões</Text>
+          <Text style={styles.titleBrief}>{`${countQuestions} ${countQuestions === 1 ? 'questão' : 'questões'}`}</Text>
           <Text style={styles.subTitleBrief}>{pointsPerQuestion} pontos por resposta certa</Text>
         </View>
       </View>

@@ -9,6 +9,8 @@ import Quiz from './src/screens/Quiz/Quiz';
 import Result from './src/screens/Result/Result';
 import ChangeEmail from './src/screens/Settings/ChangeEmail';
 import ChangePassword from './src/screens/Settings/ChangePassword';
+import QuizEditor from './src/screens/Admin/QuizEditor';
+import Quizzes from './src/screens/Admin/Quizzes';
 import Users from './src/screens/Admin/Users';
 import Login from './src/screens/Auth/Login';
 import Register from './src/screens/Auth/Register';
@@ -91,6 +93,8 @@ function MainNavigator({ userId }: { userId: number }) {
           <Stack.Screen name='ChangeEmail' component={ChangeEmail} options={{ title: 'Mudar e-mail' }} />
           <Stack.Screen name='ChangePassword' component={ChangePassword} options={{ title: 'Mudar senha' }} />
           <Stack.Screen name='Users' component={Users} options={{ title: 'Usuários' }} />
+          <Stack.Screen name='Quizzes' component={Quizzes} options={{ title: 'Quizzes' }} />
+          <Stack.Screen name='QuizEditor' component={QuizEditor} options={{ title: 'Editor de quiz' }} />
         </Stack.Navigator>
       </ProgressProvider>
     </QuizzesProvider>

@@ -6,6 +6,8 @@ interface Quiz {
   title: string;
   icon: string;
   color: string;
+  /** The quiz's own picture, drawn instead of the icon. */
+  svg: string | null;
   pointsPerQuestion: number;
   durationInMinutes: number;
   /** Average of all users, from 1 to 5. null while nobody rated the quiz. */
@@ -13,7 +15,7 @@ interface Quiz {
   questions: {
     id: number;
     question: string;
-    imageUrl: string;
+    imageUrl: string | null;
     options: { id: number; option: string }[];
   }[];
 }
@@ -25,6 +27,7 @@ const LIST_QUIZZES = `
     z.title,
     z.icon,
     z.color,
+    z.svg,
     z.points_per_question AS "pointsPerQuestion",
     z.duration_in_minutes AS "durationInMinutes",
     (SELECT round(avg(rating), 1)::float8 FROM ratings WHERE quiz_id = z.id) AS "averageRating",

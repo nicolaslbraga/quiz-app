@@ -27,6 +27,7 @@ const Details: React.FC<DetailsScreenProps> = ({ route }) => {
         <PopularCard
           title={selectedCard.title}
           icon={selectedCard.icon}
+          svg={selectedCard.svg}
           color={selectedCard.color}
           averageRating={selectedCard.averageRating}
           countQuestions={selectedCard.questions.length}

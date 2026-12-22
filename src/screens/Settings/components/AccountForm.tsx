@@ -1,7 +1,7 @@
-import { KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, Text, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import ArrowBack from '../../../assets/icons/ArrowBack';
+import BackHeader from '../../../components/BackHeader';
 import Screen from '../../../components/Screen';
 import SubmitButton from '../../../components/form/SubmitButton';
 import { useThemedStyles } from '../../../theme/ThemeContext';
@@ -35,12 +35,7 @@ const AccountForm: React.FC<AccountFormProps> = ({
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={goBack} accessibilityRole="button" accessibilityLabel="Voltar">
-          <ArrowBack />
-        </TouchableOpacity>
-        <Text style={styles.title}>{title}</Text>
-      </View>
+      <BackHeader title={title} />
 
       <KeyboardAvoidingView style={styles.container} behavior="padding">
         <ScrollView
@@ -66,17 +61,6 @@ const AccountForm: React.FC<AccountFormProps> = ({
 };
 
 const createStyles = (colors: Colors) => StyleSheet.create({
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 16,
-    paddingBottom: 24,
-  },
-  title: {
-    color: colors.text,
-    fontSize: 16,
-    fontFamily: fonts.semiBold,
-  },
   container: {
     flex: 1,
   },

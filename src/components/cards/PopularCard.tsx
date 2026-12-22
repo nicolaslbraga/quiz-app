@@ -1,10 +1,6 @@
 import { View, Text, StyleSheet, TouchableWithoutFeedback } from 'react-native';
 import Star from '../../assets/icons/Star';
-import Computer from '../../assets/icons/Computer';
-import Soccer from '../../assets/icons/Soccer';
-import Music from '../../assets/icons/Music';
-import Book from '../../assets/icons/Book';
-import Megaphone from '../../assets/icons/Megaphone';
+import QuizIcon from './QuizIcon';
 import { useThemedStyles } from '../../theme/ThemeContext';
 import type { Colors } from '../../theme/colors';
 import { fonts } from '../../theme/fonts';
@@ -12,31 +8,26 @@ import { fonts } from '../../theme/fonts';
 interface PopularCardProps {
   title: string;
   icon?: string;
-  color?: string;
+  svg: string | null;
+  color: string;
   /** Hidden while nobody rated the quiz. */
   averageRating: number | null;
   countQuestions?: number;
   onPress: () => void;
 }
 
-const PopularCard: React.FC<PopularCardProps> = ({ title, icon, color, averageRating, countQuestions, onPress }) => {
+const PopularCard: React.FC<PopularCardProps> = ({ title, icon, svg, color, averageRating, countQuestions, onPress }) => {
   const styles = useThemedStyles(createStyles);
   const rating = averageRating?.toFixed(1).replace('.', ',');
 
   return (
     <TouchableWithoutFeedback onPress={onPress}>
       <View style={styles.popularCard}>
-        <View style={[styles.popularIcon, { backgroundColor: color }]}>
-          {icon === 'computer' && <Computer />}
-          {icon === 'soccer' && <Soccer />}
-          {icon === 'music' && <Music />}
-          {icon === 'book' && <Book color='#FFFFFF' />}
-          {icon === 'megaphone' && <Megaphone color='#FFFFFF' />}
-        </View>
+        <QuizIcon icon={icon} svg={svg} color={color} />
 
         <View style={styles.textAlignment}>
           <Text style={styles.titlePopularCard}>{title}</Text>
-          <Text style={styles.subTitlePopularCard}>{countQuestions} questões</Text>
+          <Text style={styles.subTitlePopularCard}>{`${countQuestions} ${countQuestions === 1 ? 'questão' : 'questões'}`}</Text>
         </View>
 
         {rating !== undefined && (
@@ -64,13 +55,6 @@ const createStyles = (colors: Colors) => StyleSheet.create({
       height: 2,
     },
     backgroundColor: colors.surface,
-  },
-  popularIcon: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: 50,
-    height: 50,
-    borderRadius: 10,
   },
   textAlignment: {
     flex: 1,
