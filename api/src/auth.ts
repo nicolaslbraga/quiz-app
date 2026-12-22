@@ -26,7 +26,8 @@ export const USER_COLUMNS = 'id, name, email, role';
 
 export const emailSchema = { type: 'string', maxLength: 254, pattern: '^\\s*[^\\s@]+@[^\\s@]+\\.[^\\s@]+\\s*$' };
 
-export const newPasswordSchema = { type: 'string', minLength: 8, maxLength: 128 };
+export const MIN_PASSWORD_LENGTH = 8;
+export const newPasswordSchema = { type: 'string', minLength: MIN_PASSWORD_LENGTH, maxLength: 128 };
 
 const registerSchema = {
   body: {
@@ -91,6 +92,13 @@ export const requireUser = (db: Database) => async (request: FastifyRequest, rep
   }
   request.user = user;
 };
+
+/** Must run after requireUser. */
+export async function requireAdmin(request: FastifyRequest, reply: FastifyReply) {
+  if (request.user?.role !== 'admin') {
+    return reply.code(403).send({ message: 'Só administradores podem fazer isso.' });
+  }
+}
 
 /** Someone who finds the device unlocked must not be able to take over the account. */
 async function isCurrentPassword(db: Database, userId: number, password: string) {

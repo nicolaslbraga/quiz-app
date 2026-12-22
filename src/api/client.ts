@@ -28,7 +28,10 @@ export const setSessionExpiredHandler = (handler: (() => void) | null) => {
 };
 
 /** Calls the API and returns the JSON response. Throws when it cannot connect or the API refuses. */
-export async function request<Response>(path: string, options?: { method: 'POST'; body?: unknown }): Promise<Response> {
+export async function request<Response>(
+  path: string,
+  options?: { method: 'POST' | 'PUT' | 'DELETE'; body?: unknown }
+): Promise<Response> {
   const token = authToken;
   const headers: Record<string, string> = {};
   if (token) {

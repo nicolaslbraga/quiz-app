@@ -27,9 +27,10 @@
 - Cronômetro e barra de progresso durante o quiz
 - Navegação livre entre as perguntas, com troca de resposta até finalizar
 - Resultado no final, com nota, tempo e revisão de cada resposta
-- Progresso salvo no aparelho: dá para sair no meio e continuar depois
+- Progresso salvo na conta: dá para sair no meio e continuar depois, até em outro aparelho
+- Sem internet no meio do quiz, as respostas ficam no aparelho e são enviadas quando a conexão volta
 - Histórico de notas e média de acertos
-- Avaliação dos quizzes com estrelas
+- Avaliação dos quizzes com estrelas e nota média de todos os usuários
 - Tema claro, escuro ou automático, com a escolha salva no aparelho
 - API própria, que guarda os quizzes e corrige as respostas no servidor
 
@@ -83,13 +84,21 @@ Depois, escolha onde abrir:
 | `POST /api/auth/password` | Muda a senha e encerra as outras sessões |
 | `POST /api/auth/logout` | Encerra a sessão |
 | `GET /api/quizzes` | Lista os quizzes, sem as respostas certas |
-| `POST /api/quizzes/:id/submissions` | Recebe as respostas e devolve a correção |
+| `POST /api/quizzes/:id/submissions` | Corrige as respostas e salva o resultado no histórico |
+| `PUT /api/quizzes/:id/attempt` | Salva o quiz em andamento |
+| `DELETE /api/quizzes/:id/attempt` | Descarta o quiz em andamento |
+| `PUT /api/quizzes/:id/rating` | Avalia o quiz, de 1 a 5 |
+| `GET /api/users` | Lista as contas, só para administradores |
+| `GET /api/progress` | Devolve histórico, avaliações e quizzes em andamento |
+| `DELETE /api/progress` | Apaga todo o progresso |
 
-As rotas de quizzes, `me`, `email` e `password` exigem login, com o cabeçalho `Authorization: Bearer <token>`. O banco guarda só o hash das senhas e dos tokens, e a sessão dura 30 dias.
+As rotas de quizzes, `progress`, `users`, `me`, `email` e `password` exigem login, com o cabeçalho `Authorization: Bearer <token>`. O banco guarda só o hash das senhas e dos tokens, e a sessão dura 30 dias.
 
 As configurações são opcionais e estão em [`api/.env.example`](api/.env.example). Para usar um PostgreSQL de verdade, defina `DATABASE_URL`.
 
 Para enviar os e-mails de recuperação de senha, defina `SMTP_URL`. Sem ele, o código aparece no terminal da API.
+
+Na primeira vez, a API cria um administrador e mostra o e-mail e a senha no terminal. Para escolher os dois, defina `ADMIN_EMAIL` e `ADMIN_PASSWORD` antes.
 
 Para rodar os testes da API:
 
@@ -112,7 +121,7 @@ npm --prefix api test
     ├── assets/      # Ícones e imagens
     ├── components/  # Componentes reutilizáveis
     ├── navigation/  # Abas e tipos das rotas
-    ├── progress/    # Progresso e histórico salvos no aparelho
+    ├── progress/    # Progresso da conta e envio das respostas
     ├── quizzes/     # Quizzes carregados da API
     ├── screens/     # Telas: Login, cadastro, senha, Home, History, Settings, Details, Quiz e Result
     ├── theme/       # Cores, fontes e tema claro/escuro
@@ -121,13 +130,11 @@ npm --prefix api test
 
 ## Próximos passos
 
-Os quizzes já vêm da API, mas o progresso ainda fica salvo só no aparelho.
-
 - [x] Salvar as respostas no aparelho
 - [x] Mostrar o progresso real do usuário
 - [x] Criar a API com banco de dados
 - [x] Criar contas e login
-- [ ] Salvar o progresso na conta
+- [x] Salvar o progresso na conta
 - [ ] Criar a área de administração
 - [ ] Criar testes automatizados do app
 

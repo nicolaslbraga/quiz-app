@@ -2,7 +2,6 @@ import { View, Text, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useQuizzes } from '../../../quizzes/QuizzesContext';
 import PopularCard from '../../../components/cards/PopularCard';
-import { useProgress } from '../../../progress/ProgressContext';
 import { useThemedStyles } from '../../../theme/ThemeContext';
 import type { Colors } from '../../../theme/colors';
 import { fonts } from '../../../theme/fonts';
@@ -10,7 +9,6 @@ import { fonts } from '../../../theme/fonts';
 const QuizList = () => {
   const styles = useThemedStyles(createStyles);
   const navigation = useNavigation();
-  const { ratings } = useProgress();
   const quizzes = useQuizzes();
 
   return (
@@ -22,7 +20,7 @@ const QuizList = () => {
           title={quiz.title}
           icon={quiz.icon}
           color={quiz.color}
-          rating={ratings[quiz.id]}
+          averageRating={quiz.averageRating}
           countQuestions={quiz.questions.length}
           onPress={() => navigation.navigate('Details', { cardId: quiz.id })}
         />

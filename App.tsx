@@ -9,6 +9,7 @@ import Quiz from './src/screens/Quiz/Quiz';
 import Result from './src/screens/Result/Result';
 import ChangeEmail from './src/screens/Settings/ChangeEmail';
 import ChangePassword from './src/screens/Settings/ChangePassword';
+import Users from './src/screens/Admin/Users';
 import Login from './src/screens/Auth/Login';
 import Register from './src/screens/Auth/Register';
 import ForgotPassword from './src/screens/Auth/ForgotPassword';
@@ -81,7 +82,7 @@ function AuthNavigator() {
 function MainNavigator({ userId }: { userId: number }) {
   return (
     <QuizzesProvider>
-      <ProgressProvider userId={userId}>
+      <ProgressProvider key={userId} userId={userId}>
         <Stack.Navigator initialRouteName='Tabs' screenOptions={{ headerShown: false }}>
           <Stack.Screen name='Tabs' component={Tabs} options={{ title: 'Quiz App' }} />
           <Stack.Screen name='Details' component={Details} options={{ title: 'Detalhes do quiz' }} />
@@ -89,6 +90,7 @@ function MainNavigator({ userId }: { userId: number }) {
           <Stack.Screen name='Result' component={Result} options={{ title: 'Resultado' }} />
           <Stack.Screen name='ChangeEmail' component={ChangeEmail} options={{ title: 'Mudar e-mail' }} />
           <Stack.Screen name='ChangePassword' component={ChangePassword} options={{ title: 'Mudar senha' }} />
+          <Stack.Screen name='Users' component={Users} options={{ title: 'Usuários' }} />
         </Stack.Navigator>
       </ProgressProvider>
     </QuizzesProvider>

@@ -1,5 +1,5 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
-import type { QuizResult } from '../progress/ProgressContext';
+import type { QuizResult } from '../api/progress';
 
 /** Option id chosen for each question, in question order. null = not answered. */
 export type QuizAnswers = (number | null)[];
@@ -17,6 +17,7 @@ export type RootStackParamList = {
   Result: { result: QuizResult };
   ChangeEmail: undefined;
   ChangePassword: undefined;
+  Users: undefined;
 };
 
 export type AuthStackParamList = {

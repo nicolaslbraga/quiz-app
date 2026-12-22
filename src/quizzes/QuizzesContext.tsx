@@ -1,13 +1,19 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { fetchQuizzes, type Quiz } from '../api/quizzes';
 import LoadStatus from '../components/LoadStatus';
 
-const QuizzesContext = createContext<Quiz[] | null>(null);
+interface QuizzesContextValue {
+  quizzes: Quiz[];
+  refresh: () => void;
+}
+
+const QuizzesContext = createContext<QuizzesContextValue | null>(null);
 
 export function QuizzesProvider({ children }: { children: React.ReactNode }) {
   const [quizzes, setQuizzes] = useState<Quiz[] | null>(null);
   const [hasError, setHasError] = useState(false);
 
+  // When it fails after the first time, the quizzes already loaded stay on the screen.
   const load = useCallback(() => {
     setHasError(false);
     fetchQuizzes()
@@ -20,8 +26,10 @@ export function QuizzesProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(load, [load]);
 
-  if (quizzes) {
-    return <QuizzesContext.Provider value={quizzes}>{children}</QuizzesContext.Provider>;
+  const value = useMemo(() => quizzes && { quizzes, refresh: load }, [quizzes, load]);
+
+  if (value) {
+    return <QuizzesContext.Provider value={value}>{children}</QuizzesContext.Provider>;
   }
 
   return (
@@ -29,10 +37,15 @@ export function QuizzesProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function useQuizzes() {
-  const quizzes = useContext(QuizzesContext);
-  if (!quizzes) {
+function useQuizzesContext() {
+  const context = useContext(QuizzesContext);
+  if (!context) {
     throw new Error('useQuizzes must be used inside QuizzesProvider');
   }
-  return quizzes;
+  return context;
 }
+
+export const useQuizzes = () => useQuizzesContext().quizzes;
+
+/** Loads the quizzes again without hiding the current ones. */
+export const useRefreshQuizzes = () => useQuizzesContext().refresh;

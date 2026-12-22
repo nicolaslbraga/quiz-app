@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { buildApp } from './app.ts';
 import { openDatabase } from './database.ts';
+import { createDefaultAdmin } from './defaultAdmin.ts';
 import { createMailer } from './mail.ts';
 import { migrate } from './migrate.ts';
 import { seed } from './seed.ts';
@@ -14,6 +15,7 @@ if (existsSync(envFile)) {
 const db = await openDatabase(process.env.DATABASE_URL);
 await migrate(db);
 await seed(db);
+await createDefaultAdmin(db, { email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD });
 
 const app = buildApp(db, {
   logger: true,

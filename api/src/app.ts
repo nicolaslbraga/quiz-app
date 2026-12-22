@@ -1,10 +1,12 @@
 import rateLimit from '@fastify/rate-limit';
 import Fastify, { type FastifyError, type FastifyServerOptions } from 'fastify';
-import { registerAuthRoutes, requireUser } from './auth.ts';
+import { registerAuthRoutes, requireAdmin, requireUser } from './auth.ts';
 import type { Database } from './database.ts';
 import { createMailer, type SendMail } from './mail.ts';
 import { registerPasswordResetRoutes } from './passwordReset.ts';
+import { registerProgressRoutes } from './progress.ts';
 import { registerQuizRoutes } from './quizzes.ts';
+import { registerUserRoutes } from './users.ts';
 
 interface AppOptions extends FastifyServerOptions {
   /** Limit of login and register attempts, per route and IP address. */
@@ -53,6 +55,12 @@ export function buildApp(
   app.register(async (privateRoutes) => {
     privateRoutes.addHook('onRequest', requireUser(db));
     registerQuizRoutes(privateRoutes, db);
+    registerProgressRoutes(privateRoutes, db);
+  });
+  app.register(async (adminRoutes) => {
+    adminRoutes.addHook('onRequest', requireUser(db));
+    adminRoutes.addHook('onRequest', requireAdmin);
+    registerUserRoutes(adminRoutes, db);
   });
 
   return app;

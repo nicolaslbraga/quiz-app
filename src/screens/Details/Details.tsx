@@ -4,7 +4,6 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
 import PopularCard from '../../components/cards/PopularCard';
 import { useQuizzes } from '../../quizzes/QuizzesContext';
-import { useProgress } from '../../progress/ProgressContext';
 import Screen from '../../components/Screen';
 import Header from './components/Header';
 import BriefQuiz from './components/BriefQuiz';
@@ -14,7 +13,6 @@ type DetailsScreenProps = NativeStackScreenProps<RootStackParamList, 'Details'>;
 
 const Details: React.FC<DetailsScreenProps> = ({ route }) => {
   const insets = useSafeAreaInsets();
-  const { ratings } = useProgress();
   const quizzes = useQuizzes();
   const { cardId } = route.params;
   const selectedCard = quizzes.find((card) => card.id === cardId);
@@ -30,7 +28,7 @@ const Details: React.FC<DetailsScreenProps> = ({ route }) => {
           title={selectedCard.title}
           icon={selectedCard.icon}
           color={selectedCard.color}
-          rating={ratings[selectedCard.id]}
+          averageRating={selectedCard.averageRating}
           countQuestions={selectedCard.questions.length}
           onPress={() => { }}
         />

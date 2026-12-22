@@ -1,4 +1,3 @@
-import type { QuizAnswers } from '../navigation/types';
 import { request } from './client';
 
 export interface QuizOption {
@@ -20,18 +19,9 @@ export interface Quiz {
   color: string;
   pointsPerQuestion: number;
   durationInMinutes: number;
+  /** Average of all users, from 1 to 5. null while nobody rated the quiz. */
+  averageRating: number | null;
   questions: QuizQuestion[];
 }
 
-/** The API only reveals the correct options after the answers are submitted. */
-export interface Correction {
-  correctCount: number;
-  total: number;
-  /** Id of the correct option of each question, in question order. */
-  correctOptionIds: number[];
-}
-
 export const fetchQuizzes = () => request<Quiz[]>('/quizzes');
-
-export const submitAnswers = (quizId: number, answers: QuizAnswers) =>
-  request<Correction>(`/quizzes/${quizId}/submissions`, { method: 'POST', body: { answers } });

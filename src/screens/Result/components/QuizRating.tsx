@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import Star from '../../../assets/icons/Star';
 import { useProgress } from '../../../progress/ProgressContext';
@@ -11,7 +12,22 @@ const QuizRating = ({ quizId }: { quizId: number }) => {
   const { colors } = useTheme();
   const styles = useThemedStyles(createStyles);
   const { ratings, rateQuiz } = useProgress();
+  const [isSaving, setSaving] = useState(false);
+  const [hasError, setHasError] = useState(false);
   const rating = ratings[quizId] ?? 0;
+
+  const handleRate = async (star: number) => {
+    setSaving(true);
+    setHasError(false);
+    try {
+      await rateQuiz(quizId, star);
+    } catch (error) {
+      console.warn('Could not save the rating', error);
+      setHasError(true);
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
     <View style={styles.card}>
@@ -21,7 +37,8 @@ const QuizRating = ({ quizId }: { quizId: number }) => {
           <TouchableOpacity
             key={star}
             style={styles.star}
-            onPress={() => rateQuiz(quizId, star)}
+            onPress={() => handleRate(star)}
+            disabled={isSaving}
             accessibilityRole="button"
             accessibilityLabel={`Avaliar com ${star} ${star === 1 ? 'estrela' : 'estrelas'}`}
             accessibilityState={{ selected: star === rating }}
@@ -30,6 +47,9 @@ const QuizRating = ({ quizId }: { quizId: number }) => {
           </TouchableOpacity>
         ))}
       </View>
+      {hasError && (
+        <Text style={styles.error} accessibilityRole="alert">Não foi possível salvar. Tente de novo.</Text>
+      )}
     </View>
   );
 };
@@ -52,6 +72,12 @@ const createStyles = (colors: Colors) => StyleSheet.create({
   stars: {
     flexDirection: 'row',
     marginTop: 4,
+  },
+  error: {
+    marginTop: 4,
+    color: colors.wrong,
+    fontSize: 13,
+    fontFamily: fonts.regular,
   },
   star: {
     padding: 6,

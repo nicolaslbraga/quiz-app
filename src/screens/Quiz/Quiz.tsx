@@ -12,7 +12,7 @@ import QuizButtons from './components/QuizButtons';
 import ConfirmModal from '../../components/ConfirmModal';
 import { useProgress } from '../../progress/ProgressContext';
 import { countAnswered } from '../../utils/score';
-import { submitAnswers, type Quiz as QuizData } from '../../api/quizzes';
+import type { Quiz as QuizData } from '../../api/quizzes';
 import { useQuizzes } from '../../quizzes/QuizzesContext';
 import { useTheme, useThemedStyles } from '../../theme/ThemeContext';
 import type { Colors } from '../../theme/colors';
@@ -44,7 +44,7 @@ const QuizForm = ({ quiz, navigation }: { quiz: QuizData; navigation: QuizProps[
   const { questions } = quiz;
   const totalSeconds = quiz.durationInMinutes * 60;
 
-  const { attempts, saveAttempt, finishQuiz: saveResult } = useProgress();
+  const { attempts, saveAttempt, finishQuiz: sendAnswers } = useProgress();
   // Read once, to resume from where the user stopped.
   const [savedAttempt] = useState(() => attempts[quiz.id]);
 
@@ -116,11 +116,9 @@ const QuizForm = ({ quiz, navigation }: { quiz: QuizData; navigation: QuizProps[
     setDialog('submitting');
 
     try {
-      const correction = await submitAnswers(quiz.id, answers);
-      const result = { ...correction, quizId: quiz.id, answers, elapsedSeconds, finishedAt: Date.now() };
+      const result = await sendAnswers(quiz.id, answers, elapsedSeconds);
       isFinishedRef.current = true;
       setDialog(null);
-      saveResult(result);
       navigation.replace('Result', { result });
     } catch (error) {
       console.warn('Could not submit the answers', error);

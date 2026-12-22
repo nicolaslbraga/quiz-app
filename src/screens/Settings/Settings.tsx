@@ -19,17 +19,24 @@ const themeOptions: { mode: ThemeMode; label: string; description: string }[] = 
 const Settings = () => {
   const { mode, setMode } = useTheme();
   const styles = useThemedStyles(createStyles);
-  const { attempts, results, clearProgress } = useProgress();
+  const { attempts, results, ratings, clearProgress } = useProgress();
   const navigation = useNavigation();
   const { signOut } = useAuth();
-  const { name, email } = useUser();
+  const { name, email, role } = useUser();
   const [isSignOutModalVisible, setSignOutModalVisible] = useState(false);
-  const [isClearModalVisible, setClearModalVisible] = useState(false);
-  const hasProgress = results.length > 0 || Object.keys(attempts).length > 0;
+  /** null while the confirmation is closed. */
+  const [clearStatus, setClearStatus] = useState<'confirm' | 'clearing' | 'error' | null>(null);
+  const hasProgress = [results, Object.keys(attempts), Object.keys(ratings)].some(({ length }) => length > 0);
 
-  const handleClear = () => {
-    clearProgress();
-    setClearModalVisible(false);
+  const handleClear = async () => {
+    setClearStatus('clearing');
+    try {
+      await clearProgress();
+      setClearStatus(null);
+    } catch (error) {
+      console.warn('Could not clear the progress', error);
+      setClearStatus('error');
+    }
   };
 
   return (
@@ -68,6 +75,22 @@ const Settings = () => {
           </TouchableOpacity>
         </View>
 
+        {role === 'admin' && (
+          <>
+            <Text style={styles.sectionTitle}>Administração</Text>
+            <TouchableOpacity
+              style={[styles.card, styles.row]}
+              onPress={() => navigation.navigate('Users')}
+              accessibilityRole="button"
+            >
+              <View style={styles.rowText}>
+                <Text style={styles.label}>Usuários</Text>
+                <Text style={styles.description}>Contas criadas no app</Text>
+              </View>
+            </TouchableOpacity>
+          </>
+        )}
+
         <Text style={styles.sectionTitle}>Tema</Text>
         <View style={styles.card} accessibilityRole="radiogroup">
           {themeOptions.map((option, index) => {
@@ -96,7 +119,7 @@ const Settings = () => {
         <Text style={styles.sectionTitle}>Dados</Text>
         <TouchableOpacity
           style={[styles.card, styles.row]}
-          onPress={() => setClearModalVisible(true)}
+          onPress={() => setClearStatus('confirm')}
           disabled={!hasProgress}
           accessibilityRole="button"
         >
@@ -118,19 +141,24 @@ const Settings = () => {
       <ConfirmModal
         isVisible={isSignOutModalVisible}
         title="Sair da conta?"
-        message="Seu progresso continua salvo neste aparelho para quando você voltar."
+        message="Seu progresso continua salvo na conta para quando você voltar."
         confirmLabel="Sair"
         cancelLabel="Cancelar"
         onCancel={() => setSignOutModalVisible(false)}
         onConfirm={signOut}
       />
       <ConfirmModal
-        isVisible={isClearModalVisible}
-        title="Apagar seu progresso?"
-        message="Histórico, avaliações e quizzes em andamento serão apagados deste aparelho. Não dá para desfazer."
-        confirmLabel="Apagar tudo"
+        isVisible={clearStatus !== null}
+        isLoading={clearStatus === 'clearing'}
+        title={clearStatus === 'error' ? 'Não foi possível apagar' : 'Apagar seu progresso?'}
+        message={
+          clearStatus === 'error'
+            ? 'Confira sua conexão e tente de novo.'
+            : 'Histórico, avaliações e quizzes em andamento serão apagados da sua conta, em todos os aparelhos. Não dá para desfazer.'
+        }
+        confirmLabel={clearStatus === 'error' ? 'Tentar de novo' : 'Apagar tudo'}
         cancelLabel="Cancelar"
-        onCancel={() => setClearModalVisible(false)}
+        onCancel={() => setClearStatus(null)}
         onConfirm={handleClear}
       />
     </Screen>
