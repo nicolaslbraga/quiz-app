@@ -1,4 +1,5 @@
 import { View, Text, StyleSheet } from 'react-native';
+import type { QuizOption } from '../../../api/quizzes';
 import { useThemedStyles } from '../../../theme/ThemeContext';
 import type { Colors } from '../../../theme/colors';
 import { fonts } from '../../../theme/fonts';
@@ -6,15 +7,16 @@ import { fonts } from '../../../theme/fonts';
 interface QuestionReviewProps {
   number: number;
   question: string;
-  options: { id: number; option: string; isCorrect: boolean }[];
+  options: QuizOption[];
   selectedOption: number | null;
+  correctOption: number;
 }
 
-const QuestionReview: React.FC<QuestionReviewProps> = ({ number, question, options, selectedOption }) => {
+const QuestionReview: React.FC<QuestionReviewProps> = ({ number, question, options, selectedOption, correctOption }) => {
   const styles = useThemedStyles(createStyles);
   const selected = options.find(({ id }) => id === selectedOption);
-  const correct = options.find(({ isCorrect }) => isCorrect);
-  const isRight = selected?.isCorrect ?? false;
+  const correct = options.find(({ id }) => id === correctOption);
+  const isRight = selectedOption === correctOption;
   const status = isRight ? 'Certa' : selected ? 'Errada' : 'Sem resposta';
 
   return (

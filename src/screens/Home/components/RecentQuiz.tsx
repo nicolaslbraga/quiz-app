@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import RecentCard from '../../../components/cards/RecentCard';
-import Quizzes from '../../../../data/Quizzes.json';
+import { useQuizzes } from '../../../quizzes/QuizzesContext';
 import { useProgress } from '../../../progress/ProgressContext';
 import { countAnswered, toPercentage } from '../../../utils/score';
 import { useThemedStyles } from '../../../theme/ThemeContext';
@@ -14,8 +14,9 @@ const RecentQuiz = () => {
   const styles = useThemedStyles(createStyles);
   const navigation = useNavigation();
   const { attempts, results } = useProgress();
+  const quizzes = useQuizzes();
 
-  const recentQuizzes = Quizzes.flatMap((quiz) => {
+  const recentQuizzes = quizzes.flatMap((quiz) => {
     const total = quiz.questions.length;
     const attempt = attempts[quiz.id];
     if (attempt) {

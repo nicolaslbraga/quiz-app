@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AppState, View, Text, StyleSheet, ScrollView, type ScrollViewInstance } from 'react-native';
-import { usePreventRemove, type NavigationAction } from '@react-navigation/native';
+import { CommonActions, usePreventRemove, type NavigationAction } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { QuizAnswers, RootStackParamList } from '../../navigation/types';
 import Screen from '../../components/Screen';
@@ -11,14 +11,16 @@ import QuizQuestion from './components/QuizQuestion';
 import QuizButtons from './components/QuizButtons';
 import ConfirmModal from '../../components/ConfirmModal';
 import { useProgress } from '../../progress/ProgressContext';
-import { countAnswered, countCorrect } from '../../utils/score';
-import Quizzes from '../../../data/Quizzes.json'
+import { countAnswered } from '../../utils/score';
+import { submitAnswers, type Quiz as QuizData } from '../../api/quizzes';
+import { useQuizzes } from '../../quizzes/QuizzesContext';
 import { useTheme, useThemedStyles } from '../../theme/ThemeContext';
 import type { Colors } from '../../theme/colors';
 import { fonts } from '../../theme/fonts';
 
 type QuizProps = NativeStackScreenProps<RootStackParamList, 'Quiz'>;
-type QuizData = (typeof Quizzes)[number];
+/** What the quiz modal is showing. */
+type Dialog = 'finish' | 'leave' | 'submitting' | 'error';
 
 const getFinishMessage = (unansweredCount: number) => {
   if (unansweredCount === 0) return 'Você respondeu todas as questões.';
@@ -27,7 +29,8 @@ const getFinishMessage = (unansweredCount: number) => {
 };
 
 const Quiz = ({ route, navigation }: QuizProps) => {
-  const quiz = Quizzes.find(({ id }) => id === route.params.quizId);
+  const quizzes = useQuizzes();
+  const quiz = quizzes.find(({ id }) => id === route.params.quizId);
   if (!quiz) {
     return null;
   }
@@ -49,10 +52,11 @@ const QuizForm = ({ quiz, navigation }: { quiz: QuizData; navigation: QuizProps[
   const [currentIndex, setCurrentIndex] = useState(savedAttempt?.currentIndex ?? 0);
   const [elapsedSeconds, setElapsedSeconds] = useState(savedAttempt?.elapsedSeconds ?? 0);
   const [isAppActive, setAppActive] = useState(true);
-  const [isFinishModalVisible, setFinishModalVisible] = useState(false);
-  const [leaveAction, setLeaveAction] = useState<NavigationAction | null>(null);
+  const [dialog, setDialog] = useState<Dialog | null>(null);
+  const leaveActionRef = useRef<NavigationAction | null>(null);
   const scrollRef = useRef<ScrollViewInstance>(null);
   const isFinishedRef = useRef(false);
+  const isLeavingRef = useRef(false);
 
   const currentQuestion = questions[currentIndex];
   const answeredCount = countAnswered(answers);
@@ -79,7 +83,7 @@ const QuizForm = ({ quiz, navigation }: { quiz: QuizData; navigation: QuizProps[
 
   // The clock only runs while the quiz is open, so it can be resumed later.
   useEffect(() => {
-    if (!isAppActive) {
+    if (!isAppActive || dialog === 'submitting' || isTimeOver) {
       return;
     }
 
@@ -90,39 +94,38 @@ const QuizForm = ({ quiz, navigation }: { quiz: QuizData; navigation: QuizProps[
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [isAppActive, totalSeconds]);
+  }, [isAppActive, dialog === 'submitting', isTimeOver, totalSeconds]);
 
   usePreventRemove(answeredCount > 0, ({ data }) => {
-    if (isFinishedRef.current) {
+    if (isFinishedRef.current || isLeavingRef.current) {
       navigation.dispatch(data.action);
     } else {
-      setLeaveAction(data.action);
+      leaveActionRef.current = data.action;
+      setDialog('leave');
     }
   });
 
   const handleLeave = () => {
-    if (leaveAction) {
-      setLeaveAction(null);
-      navigation.dispatch(leaveAction);
+    setDialog(null);
+    if (leaveActionRef.current) {
+      navigation.dispatch(leaveActionRef.current);
     }
   };
 
-  const finishQuiz = () => {
-    if (isFinishedRef.current) {
-      return;
-    }
+  const finishQuiz = async () => {
+    setDialog('submitting');
 
-    isFinishedRef.current = true;
-    setFinishModalVisible(false);
-    setLeaveAction(null);
-    saveResult({
-      quizId: quiz.id,
-      answers,
-      elapsedSeconds,
-      correctCount: countCorrect(questions, answers),
-      total: questions.length,
-    });
-    navigation.replace('Result', { quizId: quiz.id, answers, elapsedSeconds });
+    try {
+      const correction = await submitAnswers(quiz.id, answers);
+      const result = { ...correction, quizId: quiz.id, answers, elapsedSeconds, finishedAt: Date.now() };
+      isFinishedRef.current = true;
+      setDialog(null);
+      saveResult(result);
+      navigation.replace('Result', { result });
+    } catch (error) {
+      console.warn('Could not submit the answers', error);
+      setDialog('error');
+    }
   };
 
   useEffect(() => {
@@ -130,6 +133,50 @@ const QuizForm = ({ quiz, navigation }: { quiz: QuizData; navigation: QuizProps[
       finishQuiz();
     }
   }, [isTimeOver]);
+
+  const closeDialog = () => setDialog(null);
+  // With no time left there is nothing to go back to, so the only way out is leaving the quiz.
+  const leaveAfterTimeOver = () => {
+    leaveActionRef.current = CommonActions.goBack();
+    isLeavingRef.current = true;
+    handleLeave();
+  };
+
+  const dialogs = {
+    finish: {
+      title: 'Finalizar o quiz?',
+      message: getFinishMessage(questions.length - answeredCount),
+      confirmLabel: 'Ver meu resultado',
+      cancelLabel: 'Continuar respondendo',
+      onConfirm: finishQuiz,
+      onCancel: closeDialog,
+    },
+    leave: {
+      title: 'Sair do quiz?',
+      message: 'Suas respostas ficam salvas e o tempo é pausado. Você pode continuar depois.',
+      confirmLabel: 'Sair',
+      cancelLabel: 'Continuar respondendo',
+      onConfirm: handleLeave,
+      onCancel: closeDialog,
+    },
+    submitting: {
+      title: isTimeOver ? 'O tempo acabou' : 'Quase lá',
+      message: 'Corrigindo suas respostas...',
+      confirmLabel: '',
+      cancelLabel: '',
+      isLoading: true,
+      onConfirm: closeDialog,
+      onCancel: closeDialog,
+    },
+    error: {
+      title: 'Não foi possível enviar',
+      message: 'Suas respostas estão salvas. Confira sua conexão e tente de novo.',
+      confirmLabel: 'Tentar de novo',
+      cancelLabel: isTimeOver ? 'Sair do quiz' : 'Continuar respondendo',
+      onConfirm: finishQuiz,
+      onCancel: isTimeOver ? leaveAfterTimeOver : closeDialog,
+    },
+  };
 
   const goToQuestion = (index: number) => {
     setCurrentIndex(index);
@@ -167,28 +214,10 @@ const QuizForm = ({ quiz, navigation }: { quiz: QuizData; navigation: QuizProps[
         isLast={currentIndex === questions.length - 1}
         onPrevious={() => goToQuestion(currentIndex - 1)}
         onNext={() => goToQuestion(currentIndex + 1)}
-        onFinish={() => setFinishModalVisible(true)}
+        onFinish={() => setDialog('finish')}
       />
 
-      <ConfirmModal
-        isVisible={isFinishModalVisible}
-        title="Finalizar o quiz?"
-        message={getFinishMessage(questions.length - answeredCount)}
-        confirmLabel="Ver meu resultado"
-        cancelLabel="Continuar respondendo"
-        onCancel={() => setFinishModalVisible(false)}
-        onConfirm={finishQuiz}
-      />
-
-      <ConfirmModal
-        isVisible={leaveAction !== null}
-        title="Sair do quiz?"
-        message="Suas respostas ficam salvas e o tempo é pausado. Você pode continuar depois."
-        confirmLabel="Sair"
-        cancelLabel="Continuar respondendo"
-        onCancel={() => setLeaveAction(null)}
-        onConfirm={handleLeave}
-      />
+      <ConfirmModal isVisible={dialog !== null} {...dialogs[dialog ?? 'finish']} />
     </Screen>
   );
 };

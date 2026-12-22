@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import Screen from '../../components/Screen';
 import ConfirmModal from '../../components/ConfirmModal';
+import { useAuth, useUser } from '../../auth/AuthContext';
 import { useProgress } from '../../progress/ProgressContext';
 import { useTheme, useThemedStyles, type ThemeMode } from '../../theme/ThemeContext';
 import type { Colors } from '../../theme/colors';
@@ -18,6 +20,10 @@ const Settings = () => {
   const { mode, setMode } = useTheme();
   const styles = useThemedStyles(createStyles);
   const { attempts, results, clearProgress } = useProgress();
+  const navigation = useNavigation();
+  const { signOut } = useAuth();
+  const { name, email } = useUser();
+  const [isSignOutModalVisible, setSignOutModalVisible] = useState(false);
   const [isClearModalVisible, setClearModalVisible] = useState(false);
   const hasProgress = results.length > 0 || Object.keys(attempts).length > 0;
 
@@ -30,6 +36,37 @@ const Settings = () => {
     <Screen>
       <ScrollView showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>Configurações</Text>
+
+        <Text style={styles.sectionTitle}>Conta</Text>
+        <View style={styles.card}>
+          <View style={styles.row}>
+            <View style={styles.rowText}>
+              <Text style={styles.label}>{name}</Text>
+              <Text style={styles.description}>{email}</Text>
+            </View>
+          </View>
+          <TouchableOpacity
+            style={[styles.row, styles.rowDivider]}
+            onPress={() => navigation.navigate('ChangeEmail')}
+            accessibilityRole="button"
+          >
+            <Text style={styles.label}>Mudar e-mail</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.row, styles.rowDivider]}
+            onPress={() => navigation.navigate('ChangePassword')}
+            accessibilityRole="button"
+          >
+            <Text style={styles.label}>Mudar senha</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.row, styles.rowDivider]}
+            onPress={() => setSignOutModalVisible(true)}
+            accessibilityRole="button"
+          >
+            <Text style={[styles.label, styles.dangerText]}>Sair da conta</Text>
+          </TouchableOpacity>
+        </View>
 
         <Text style={styles.sectionTitle}>Tema</Text>
         <View style={styles.card} accessibilityRole="radiogroup">
@@ -78,6 +115,15 @@ const Settings = () => {
         </View>
       </ScrollView>
 
+      <ConfirmModal
+        isVisible={isSignOutModalVisible}
+        title="Sair da conta?"
+        message="Seu progresso continua salvo neste aparelho para quando você voltar."
+        confirmLabel="Sair"
+        cancelLabel="Cancelar"
+        onCancel={() => setSignOutModalVisible(false)}
+        onConfirm={signOut}
+      />
       <ConfirmModal
         isVisible={isClearModalVisible}
         title="Apagar seu progresso?"

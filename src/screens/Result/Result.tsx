@@ -6,10 +6,10 @@ import Screen from '../../components/Screen';
 import CircularProgress from '../../components/progress/CircularProgress';
 import QuizRating from './components/QuizRating';
 import QuestionReview from './components/QuestionReview';
-import { countCorrect, getScoreMessage, toPercentage } from '../../utils/score';
+import { getScoreMessage, toPercentage } from '../../utils/score';
 import ArrowBack from '../../assets/icons/ArrowBack';
 import { formatTime } from '../../utils/formatTime';
-import Quizzes from '../../../data/Quizzes.json';
+import { useQuizzes } from '../../quizzes/QuizzesContext';
 import { useThemedStyles } from '../../theme/ThemeContext';
 import type { Colors } from '../../theme/colors';
 import { fonts } from '../../theme/fonts';
@@ -17,14 +17,13 @@ import { fonts } from '../../theme/fonts';
 const Result = ({ route, navigation }: NativeStackScreenProps<RootStackParamList, 'Result'>) => {
   const styles = useThemedStyles(createStyles);
   const insets = useSafeAreaInsets();
-  const { quizId, answers, elapsedSeconds } = route.params;
-  const quiz = Quizzes.find(({ id }) => id === quizId);
+  const quizzes = useQuizzes();
+  const { quizId, answers, elapsedSeconds, correctCount, total, correctOptionIds } = route.params.result;
+  const quiz = quizzes.find(({ id }) => id === quizId);
   if (!quiz) {
     return null;
   }
 
-  const total = quiz.questions.length;
-  const correctCount = countCorrect(quiz.questions, answers);
   const percentage = toPercentage(correctCount, total);
 
   return (
@@ -57,6 +56,7 @@ const Result = ({ route, navigation }: NativeStackScreenProps<RootStackParamList
             question={question.question}
             options={question.options}
             selectedOption={answers[index]}
+            correctOption={correctOptionIds[index]}
           />
         ))}
 

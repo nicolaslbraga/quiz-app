@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
 import PopularCard from '../../components/cards/PopularCard';
-import Quizzes from '../../../data/Quizzes.json';
+import { useQuizzes } from '../../quizzes/QuizzesContext';
 import { useProgress } from '../../progress/ProgressContext';
 import Screen from '../../components/Screen';
 import Header from './components/Header';
@@ -15,8 +15,9 @@ type DetailsScreenProps = NativeStackScreenProps<RootStackParamList, 'Details'>;
 const Details: React.FC<DetailsScreenProps> = ({ route }) => {
   const insets = useSafeAreaInsets();
   const { ratings } = useProgress();
+  const quizzes = useQuizzes();
   const { cardId } = route.params;
-  const selectedCard = Quizzes.find((card) => card.id === cardId);
+  const selectedCard = quizzes.find((card) => card.id === cardId);
   if (!selectedCard) {
     return null;
   }

@@ -1,4 +1,5 @@
 import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import type { QuizOption } from '../../../api/quizzes';
 import { useThemedStyles } from '../../../theme/ThemeContext';
 import type { Colors } from '../../../theme/colors';
 import { fonts } from '../../../theme/fonts';
@@ -6,7 +7,7 @@ import { fonts } from '../../../theme/fonts';
 type QuizQuestionProps = {
   question: string;
   imageUrl: string;
-  options: { id: number; option: string; isCorrect: boolean }[];
+  options: QuizOption[];
   selectedOption: number | null;
   handleOptionPress: (optionId: number) => void;
 };

@@ -1,7 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { QuizAnswers } from '../navigation/types';
-import Quizzes from '../../data/Quizzes.json';
+import type { Correction, Quiz } from '../api/quizzes';
+import { useQuizzes } from '../quizzes/QuizzesContext';
 
 /** A quiz that was started but not finished yet. */
 export interface QuizAttempt {
@@ -11,11 +12,9 @@ export interface QuizAttempt {
   updatedAt: number;
 }
 
-export interface QuizResult {
+export interface QuizResult extends Correction {
   quizId: number;
   answers: QuizAnswers;
-  correctCount: number;
-  total: number;
   elapsedSeconds: number;
   finishedAt: number;
 }
@@ -32,12 +31,14 @@ interface ProgressData {
 interface ProgressContextValue extends ProgressData {
   saveAttempt: (quizId: number, attempt: Omit<QuizAttempt, 'updatedAt'>) => void;
   discardAttempt: (quizId: number) => void;
-  finishQuiz: (result: Omit<QuizResult, 'finishedAt'>) => void;
+  finishQuiz: (result: QuizResult) => void;
   rateQuiz: (quizId: number, rating: number) => void;
   clearProgress: () => void;
 }
 
-const STORAGE_KEY = '@quiz-app/progress';
+/** Used before the accounts existed. */
+const LEGACY_STORAGE_KEY = '@quiz-app/progress';
+const getStorageKey = (userId: number) => `${LEGACY_STORAGE_KEY}/${userId}`;
 const MAX_RESULTS = 50;
 const emptyData: ProgressData = { attempts: {}, results: [], ratings: {} };
 
@@ -49,25 +50,42 @@ const withoutAttempt = (attempts: ProgressData['attempts'], quizId: number) => {
 };
 
 /** Drops attempts that no longer match their quiz, e.g. after its questions or duration changed. */
-const keepValidAttempts = (attempts: ProgressData['attempts']) =>
+const keepValidAttempts = (attempts: ProgressData['attempts'], quizzes: Quiz[]) =>
   Object.fromEntries(
     Object.entries(attempts).filter(([quizId, attempt]) => {
-      const quiz = Quizzes.find(({ id }) => id === Number(quizId));
+      const quiz = quizzes.find(({ id }) => id === Number(quizId));
       return (
         quiz !== undefined &&
         attempt?.answers?.length === quiz.questions.length &&
-        attempt.elapsedSeconds < quiz.durationInMinutes * 60
+        quiz.questions.every(({ options }, index) =>
+          attempt.answers[index] === null || options.some(({ id }) => id === attempt.answers[index])
+        ) &&
+        attempt.elapsedSeconds <= quiz.durationInMinutes * 60
       );
     })
   );
 
-async function loadProgress(): Promise<ProgressData> {
+/** Drops results saved before the API existed, which cannot be reviewed. */
+const keepValidResults = (results: unknown): QuizResult[] =>
+  Array.isArray(results) ? results.filter((result) => Array.isArray(result?.correctOptionIds)) : [];
+
+/** Gives the progress saved before the accounts existed to the first user who logs in on the device. */
+async function adoptLegacyProgress(storageKey: string) {
+  const legacy = await AsyncStorage.getItem(LEGACY_STORAGE_KEY);
+  if (legacy) {
+    await AsyncStorage.setItem(storageKey, legacy);
+    await AsyncStorage.removeItem(LEGACY_STORAGE_KEY);
+  }
+  return legacy;
+}
+
+async function loadProgress(storageKey: string, quizzes: Quiz[]): Promise<ProgressData> {
   try {
-    const saved = await AsyncStorage.getItem(STORAGE_KEY);
+    const saved = (await AsyncStorage.getItem(storageKey)) ?? (await adoptLegacyProgress(storageKey));
     const data = saved ? JSON.parse(saved) : null;
     return {
-      attempts: keepValidAttempts(data?.attempts ?? {}),
-      results: Array.isArray(data?.results) ? data.results : [],
+      attempts: keepValidAttempts(data?.attempts ?? {}, quizzes),
+      results: keepValidResults(data?.results),
       ratings: data?.ratings ?? {},
     };
   } catch (error) {
@@ -76,21 +94,23 @@ async function loadProgress(): Promise<ProgressData> {
   }
 }
 
-export function ProgressProvider({ children }: { children: React.ReactNode }) {
+export function ProgressProvider({ userId, children }: { userId: number; children: React.ReactNode }) {
+  const storageKey = getStorageKey(userId);
+  const quizzes = useQuizzes();
   // null while the saved progress is loading.
   const [data, setData] = useState<ProgressData | null>(null);
 
   useEffect(() => {
-    loadProgress().then(setData);
-  }, []);
+    loadProgress(storageKey, quizzes).then(setData);
+  }, [storageKey, quizzes]);
 
   useEffect(() => {
     if (data) {
-      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(data)).catch((error) => {
+      AsyncStorage.setItem(storageKey, JSON.stringify(data)).catch((error) => {
         console.warn('Could not save the progress', error);
       });
     }
-  }, [data]);
+  }, [storageKey, data]);
 
   const update = useCallback((change: (current: ProgressData) => ProgressData) => {
     setData((current) => (current ? change(current) : current));
@@ -114,11 +134,11 @@ const createActions = (update: (change: (current: ProgressData) => ProgressData)
     })),
   discardAttempt: (quizId: number) =>
     update((current) => ({ ...current, attempts: withoutAttempt(current.attempts, quizId) })),
-  finishQuiz: (result: Omit<QuizResult, 'finishedAt'>) =>
+  finishQuiz: (result: QuizResult) =>
     update((current) => ({
       ...current,
       attempts: withoutAttempt(current.attempts, result.quizId),
-      results: [{ ...result, finishedAt: Date.now() }, ...current.results].slice(0, MAX_RESULTS),
+      results: [result, ...current.results].slice(0, MAX_RESULTS),
     })),
   rateQuiz: (quizId: number, rating: number) =>
     update((current) => ({ ...current, ratings: { ...current.ratings, [quizId]: rating } })),

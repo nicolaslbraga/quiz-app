@@ -21,6 +21,7 @@
 
 ## Funcionalidades
 
+- Conta com e-mail e senha, e progresso separado para cada pessoa
 - 5 quizzes com 10 perguntas cada: Literatura, Idiomas, Tecnologia, Esportes e Música
 - Tela de detalhes com número de perguntas, pontos e duração
 - Cronômetro e barra de progresso durante o quiz
@@ -30,54 +31,105 @@
 - Histórico de notas e média de acertos
 - Avaliação dos quizzes com estrelas
 - Tema claro, escuro ou automático, com a escolha salva no aparelho
+- API própria, que guarda os quizzes e corrige as respostas no servidor
 
 ## Tecnologias
 
-- [Expo](https://expo.dev/) 
+- [Expo](https://expo.dev/)
 - [React Native](https://reactnative.dev/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [React Navigation](https://reactnavigation.org/)
+- [Fastify](https://fastify.dev/), na API
+- [PostgreSQL](https://www.postgresql.org/), no banco de dados (embutido com [PGlite](https://pglite.dev/) no desenvolvimento)
 
 ## Como executar
 
-Você precisa do [Node.js](https://nodejs.org/), para abrir no celular, do app [Expo Go](https://expo.dev/go).
+Você precisa do [Node.js](https://nodejs.org/) 22.18+ ou 24.3+ e, para abrir no celular, do app [Expo Go](https://expo.dev/go).
 
 ```bash
 git clone https://github.com/nicolaslbraga/quiz-app.git
 cd quiz-app
 npm install
+npm --prefix api install
+```
+
+O app e a API rodam ao mesmo tempo, cada um em um terminal:
+
+```bash
+npm run api
+```
+
+```bash
 npx expo start
 ```
+
+Não é preciso instalar um banco de dados. Na primeira vez, a API cria um banco embutido em `api/.data` e cadastra os quizzes.
 
 Depois, escolha onde abrir:
 
 - **Celular:** leia o QR code com o Expo Go (Android) ou com a câmera (iPhone)
 - **Navegador:** aperte `w` no terminal
 
+## API
+
+| Rota | O que faz |
+| --- | --- |
+| `POST /api/auth/register` | Cria uma conta e já entra nela |
+| `POST /api/auth/login` | Entra com e-mail e senha |
+| `GET /api/auth/me` | Devolve os dados de quem está logado |
+| `POST /api/auth/forgot-password` | Envia por e-mail um código para criar uma nova senha |
+| `POST /api/auth/reset-password` | Cria a nova senha com o código e já entra na conta |
+| `POST /api/auth/email` | Muda o e-mail, com a senha atual |
+| `POST /api/auth/password` | Muda a senha e encerra as outras sessões |
+| `POST /api/auth/logout` | Encerra a sessão |
+| `GET /api/quizzes` | Lista os quizzes, sem as respostas certas |
+| `POST /api/quizzes/:id/submissions` | Recebe as respostas e devolve a correção |
+
+As rotas de quizzes, `me`, `email` e `password` exigem login, com o cabeçalho `Authorization: Bearer <token>`. O banco guarda só o hash das senhas e dos tokens, e a sessão dura 30 dias.
+
+As configurações são opcionais e estão em [`api/.env.example`](api/.env.example). Para usar um PostgreSQL de verdade, defina `DATABASE_URL`.
+
+Para enviar os e-mails de recuperação de senha, defina `SMTP_URL`. Sem ele, o código aparece no terminal da API.
+
+Para rodar os testes da API:
+
+```bash
+npm --prefix api test
+```
 
 ## Estrutura do projeto
 
 ```
 ├── App.tsx          # Fontes e navegação
-├── data/            # Perguntas dos quizzes (JSON)
+├── api/             # API e banco de dados
+│   ├── migrations/  # Tabelas do banco (SQL)
+│   ├── seed/        # Quizzes iniciais (JSON)
+│   ├── src/         # Rotas e conexão com o banco
+│   └── test/        # Testes automatizados
 └── src/
+    ├── api/         # Chamadas para a API
+    ├── auth/        # Login e sessão
     ├── assets/      # Ícones e imagens
     ├── components/  # Componentes reutilizáveis
     ├── navigation/  # Abas e tipos das rotas
     ├── progress/    # Progresso e histórico salvos no aparelho
-    ├── screens/     # Telas: Home, History, Settings, Details, Quiz e Result
+    ├── quizzes/     # Quizzes carregados da API
+    ├── screens/     # Telas: Login, cadastro, senha, Home, History, Settings, Details, Quiz e Result
     ├── theme/       # Cores, fontes e tema claro/escuro
     └── utils/       # Funções auxiliares
 ```
 
 ## Próximos passos
 
-O app ainda não tem backend: as perguntas ficam em um arquivo JSON, e o progresso fica salvo só no aparelho.
+Os quizzes já vêm da API, mas o progresso ainda fica salvo só no aparelho.
 
 - [x] Salvar as respostas no aparelho
 - [x] Mostrar o progresso real do usuário
-- [ ] Avaliar e implementar um backend
-- [ ] Criar testes automatizados
+- [x] Criar a API com banco de dados
+- [x] Criar contas e login
+- [ ] Salvar o progresso na conta
+- [ ] Criar a área de administração
+- [ ] Criar testes automatizados do app
 
 ## Licença
 

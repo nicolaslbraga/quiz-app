@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Screen from '../../components/Screen';
-import Quizzes from '../../../data/Quizzes.json';
+import { useQuizzes } from '../../quizzes/QuizzesContext';
 import { useProgress } from '../../progress/ProgressContext';
 import { formatDate } from '../../utils/formatDate';
 import { formatTime } from '../../utils/formatTime';
@@ -14,6 +14,7 @@ const History = () => {
   const styles = useThemedStyles(createStyles);
   const navigation = useNavigation();
   const { results } = useProgress();
+  const quizzes = useQuizzes();
 
   return (
     <Screen>
@@ -25,8 +26,8 @@ const History = () => {
         )}
 
         {results.map((result) => {
-          const { quizId, answers, elapsedSeconds, correctCount, total, finishedAt } = result;
-          const quiz = Quizzes.find(({ id }) => id === quizId);
+          const { quizId, elapsedSeconds, correctCount, total, finishedAt } = result;
+          const quiz = quizzes.find(({ id }) => id === quizId);
           if (!quiz) {
             return null;
           }
@@ -35,7 +36,7 @@ const History = () => {
             <TouchableOpacity
               key={finishedAt}
               style={styles.card}
-              onPress={() => navigation.navigate('Result', { quizId, answers, elapsedSeconds })}
+              onPress={() => navigation.navigate('Result', { result })}
               accessibilityRole="button"
             >
               <View style={styles.cardText}>

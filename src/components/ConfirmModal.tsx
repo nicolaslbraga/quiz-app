@@ -1,5 +1,5 @@
-import { View, Text, TouchableOpacity, Modal, StyleSheet } from 'react-native';
-import { useThemedStyles } from '../theme/ThemeContext';
+import { ActivityIndicator, View, Text, TouchableOpacity, Modal, StyleSheet } from 'react-native';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import type { Colors } from '../theme/colors';
 import { fonts } from '../theme/fonts';
 
@@ -9,6 +9,8 @@ interface ConfirmModalProps {
   message: string;
   confirmLabel: string;
   cancelLabel: string;
+  /** Replaces the buttons with a loading indicator. */
+  isLoading?: boolean;
   onCancel: () => void;
   onConfirm: () => void;
 }
@@ -19,24 +21,32 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({
   message,
   confirmLabel,
   cancelLabel,
+  isLoading = false,
   onCancel,
   onConfirm,
 }) => {
+  const { colors } = useTheme();
   const styles = useThemedStyles(createStyles);
 
   return (
-    <Modal animationType="fade" transparent visible={isVisible} onRequestClose={onCancel}>
+    <Modal animationType="fade" transparent visible={isVisible} onRequestClose={isLoading ? undefined : onCancel}>
       <View style={styles.overlay}>
         <View style={styles.card}>
           <Text style={styles.title}>{title}</Text>
           <Text style={styles.message}>{message}</Text>
 
-          <TouchableOpacity style={styles.confirmButton} onPress={onConfirm}>
-            <Text style={styles.confirmText}>{confirmLabel}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.cancelButton} onPress={onCancel}>
-            <Text style={styles.cancelText}>{cancelLabel}</Text>
-          </TouchableOpacity>
+          {isLoading ? (
+            <ActivityIndicator size="large" color={colors.primary} accessibilityLabel="Carregando" />
+          ) : (
+            <>
+              <TouchableOpacity style={styles.confirmButton} onPress={onConfirm}>
+                <Text style={styles.confirmText}>{confirmLabel}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.cancelButton} onPress={onCancel}>
+                <Text style={styles.cancelText}>{cancelLabel}</Text>
+              </TouchableOpacity>
+            </>
+          )}
         </View>
       </View>
     </Modal>

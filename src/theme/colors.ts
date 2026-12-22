@@ -17,7 +17,6 @@ export const lightColors = {
   divider: '#EBEBEB',
   track: '#F2F2F2',
   disabled: '#CCCCCC',
-  avatar: '#C4C4C4',
   overlay: 'rgba(0, 0, 0, 0.5)',
   shadow: '#00000029',
 };
@@ -43,7 +42,6 @@ export const darkColors: Colors = {
   divider: '#2C343A',
   track: '#2C343A',
   disabled: '#4A545B',
-  avatar: '#4A545B',
   overlay: 'rgba(0, 0, 0, 0.7)',
   shadow: '#00000029',
 };
