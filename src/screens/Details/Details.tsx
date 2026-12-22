@@ -1,14 +1,13 @@
 import { View, StyleSheet, ScrollView } from 'react-native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../../navigation/types';
 import PopularCard from '../../components/cards/PopularCard';
 import Quizzes from '../../../data/Quizzes.json';
 import Header from './components/Header';
 import BriefQuiz from './components/BriefQuiz';
 import TextInfor from './components/TextInfor';
 
-type DetailsScreenProps = {
-  quizId: number;
-  route: any
-}
+type DetailsScreenProps = NativeStackScreenProps<RootStackParamList, 'Details'>;
 
 const Details: React.FC<DetailsScreenProps> = ({ route }) => {
   const { cardId } = route.params;

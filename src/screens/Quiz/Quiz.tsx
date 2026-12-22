@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../../navigation/types';
 import Header from './components/Header';
 import ProgressBar from '../../components/progress/ProgressBar';
 import QuizModal from '../../components/QuizModal';
@@ -8,7 +10,7 @@ import QuizQuestion from './components/QuizQuestion';
 import QuizButtons from './components/QuizButtons';
 import Quizzes from '../../../data/Quizzes.json'
 
-const Quiz = ({ route }: { route: any }) => {
+const Quiz = ({ route }: NativeStackScreenProps<RootStackParamList, 'Quiz'>) => {
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [isQuizComplete, setIsQuizComplete] = useState(false);
@@ -70,7 +72,7 @@ const Quiz = ({ route }: { route: any }) => {
 
     navigation.reset({
       index: 0,
-      routes: [{ name: 'Home' } as { name: never }],
+      routes: [{ name: 'Home' }],
     });
   };
 
